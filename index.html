@@ -206,6 +206,7 @@
         <a href="#keputusan" data-view="keputusan">Keputusan</a>
         <a href="#pingat" data-view="pingat">Pingat</a>
         <a href="#pemenang" data-view="pemenang">Pemenang</a>
+        <a href="PERATURAN_IPG_KAMPUS_DARULAMAN.html" target="_blank" rel="noopener">Peraturan</a>
         <a href="#daftar" data-view="daftar">Daftar</a>
         <a href="#admin" data-view="admin">Admin</a>
       </div>
@@ -223,10 +224,13 @@
           <a class="btn btn-kuning" href="#daftar">Daftar peserta</a>
           <a class="btn btn-putih" href="#keputusan">Lihat keputusan</a>
           <a class="btn btn-putih" href="#pemenang">Pemenang</a>
+          <a class="btn btn-putih" href="PERATURAN_IPG_KAMPUS_DARULAMAN.html" target="_blank" rel="noopener">Muat turun peraturan</a>
         </div>
       </div>
 
       <div class="grid grid-4 seksyen" id="statistik"></div>
+
+      <div class="grid grid-2 seksyen" id="olah-utama"></div>
 
       <div class="grid grid-2 seksyen">
         <div class="kad">
@@ -306,6 +310,7 @@
           <button class="btn btn-sekunder" id="cetak-pemenang">Cetak pemenang</button>
         </div>
       </div>
+      <div class="grid grid-2" id="olah-pemenang" style="margin-bottom:18px"></div>
       <div class="baris no-cetak" style="margin:12px 0 18px">
         <button class="chip aktif" data-pkelas="">Semua</button>
         <button class="chip" data-pkelas="L">Lelaki</button>
@@ -421,6 +426,7 @@
               <div><label class="tajuk" for="k-nama">Nama peserta</label><input type="text" id="k-nama" autocomplete="off" /></div>
               <div><label class="tajuk" for="k-rumah">Rumah</label><select id="k-rumah"></select></div>
               <div><label class="tajuk" for="k-masa">Masa / catatan</label><input type="text" id="k-masa" placeholder="contoh: 10.52s" autocomplete="off" /></div>
+              <div><label class="tajuk" for="k-rekod">Rekod baru</label><select id="k-rekod"><option value="">Tiada</option><option value="KOM">KOM</option><option value="ASEAN">ASEAN</option><option value="MSSM">MSSM</option><option value="REKOD">Rekod lain</option></select></div>
             </div>
             <button class="btn btn-utama" id="k-hantar" style="margin-top:16px">Simpan keputusan</button>
             <div class="notis" id="k-notis"></div>
@@ -441,6 +447,21 @@
     const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const sahkanNotis = (el, teks, ok) => { el.textContent = teks; el.className = "notis " + (ok ? "ok" : "ralat"); };
     const KELAS_LABEL = { L: "Lelaki", P: "Perempuan" };
+
+    // Had acara (selari dengan Code.gs): paling banyak 2 individu dan 2 berpasukan
+    function semakHadUI(dipilih) {
+      const had = { berp: cfg.acaraBerpasukan || [], maksI: cfg.maksIndividu || 2, maksB: cfg.maksBerpasukan || 2 };
+      const b = dipilih.filter((a) => had.berp.indexOf(a) !== -1).length;
+      const i = dipilih.length - b;
+      if (i > had.maksI) return `Had melebihi: paling banyak ${had.maksI} acara individu (dipilih ${i}).`;
+      if (b > had.maksB) return `Had melebihi: paling banyak ${had.maksB} acara berpasukan (dipilih ${b}).`;
+      return "";
+    }
+    function ringkasHad(dipilih) {
+      const had = cfg.acaraBerpasukan || [];
+      const b = dipilih.filter((a) => had.indexOf(a) !== -1).length;
+      return `Dipilih: ${dipilih.length - b} individu (had ${cfg.maksIndividu || 2}) · ${b} berpasukan (had ${cfg.maksBerpasukan || 2})`;
+    }
     const AMBILAN = ["PSIMP", "PDPP", "PPSIMP"];
 
     let cfg = null;
@@ -491,6 +512,7 @@
       document.querySelectorAll("#statistik .nilai").forEach((el) => kiraNaik(el, Number(el.dataset.nilai)));
 
       $("acara-ringkas").innerHTML = cfg.acara.slice(0, 8).map((a) => `<a class="kad klik acara-kad" href="#keputusan" data-acara="${esc(a)}"><span><span class="titik"></span> ${esc(a)}</span><span class="meta">Lihat &rarr;</span></a>`).join("");
+      $("olah-utama").innerHTML = kadOlahragawan();
       $("terkini").innerHTML = cfg.keputusan.slice(-5).reverse().map((k) =>
         `<div class="item"><span class="kedudukan k${k.tempat}">${k.tempat}</span><div class="info"><b>${esc(k.nama)}</b><small>${esc(k.acara)} &middot; ${esc(k.rumah)}</small></div></div>`).join("")
         || `<p class="teks-kecil">Belum ada keputusan.</p>`;
@@ -549,9 +571,30 @@
         <div class="kepala-seksyen"><div><h2>${esc(acara)}</h2><span class="badge biru">${KELAS_LABEL[kelas]}</span></div>
         <span class="teks-kecil">${esc(cfg.kejohanan)}</span></div>
         ${senarai.length ? `<div class="wrap-jadual"><table class="jadual"><thead><tr><th>Tempat</th><th>Nama</th><th>Rumah</th><th>Masa / catatan</th></tr></thead><tbody>
-          ${senarai.map((k) => `<tr><td><span class="kedudukan k${k.tempat}">${k.tempat}</span></td><td><strong>${esc(k.nama)}</strong></td><td>${esc(k.rumah)}</td><td>${esc(k.masa)}</td></tr>`).join("")}
+          ${senarai.map((k) => `<tr><td><span class="kedudukan k${k.tempat}">${k.tempat}</span></td><td><strong>${esc(k.nama)}</strong> ${k.rekod ? `<span class="badge emas">Rekod ${esc(k.rekod)}</span>` : ""}</td><td>${esc(k.rumah)}</td><td>${esc(k.masa)}</td></tr>`).join("")}
         </tbody></table></div>` : `<p class="teks-kecil">Belum ada keputusan untuk acara ini.</p>`}
       </div>`;
+    }
+
+    // Olahragawan / olahragawati (MSSM 16.2.2)
+    function kadOlahragawan() {
+      const o = cfg.olahragawan || {};
+      const satu = (kl, gelaran) => {
+        const x = o[kl];
+        if (!x || !x.juara) return `<div class="kad"><h2>${gelaran}</h2><p class="teks-kecil">Belum ada keputusan individu.</p></div>`;
+        const j = x.juara;
+        const seriTag = x.seri ? `<span class="badge emas">Seri: Jadual Mata WA / Panel</span>` : "";
+        const calon = x.calon.slice(1).map((c, i) => `<div class="item"><span class="kedudukan">${i + 2}</span><div class="info"><b>${esc(c.nama)}</b><small>${esc(c.rumah)} &middot; ${c.rekod} rekod &middot; ${c.emas}E ${c.perak}P ${c.gangsa}G</small></div></div>`).join("");
+        return `<div class="kad">
+          <div class="kepala-seksyen"><h2>${gelaran}</h2>${seriTag}</div>
+          <div class="item" style="border:0;padding:0;background:transparent">
+            <span class="kedudukan k1">1</span>
+            <div class="info"><b style="font-size:1.25rem">${esc(j.nama)}</b><small>${esc(j.rumah)} &middot; ${j.rekod} rekod &middot; ${j.emas} emas, ${j.perak} perak, ${j.gangsa} gangsa</small></div>
+          </div>
+          ${calon ? `<div class="senarai-ringkas" style="margin-top:12px">${calon}</div>` : ""}
+        </div>`;
+      };
+      return satu("L", "Olahragawan") + satu("P", "Olahragawati");
     }
 
     // Pemenang
@@ -575,6 +618,7 @@
         }).join("");
       }).join("");
       $("pemenang-senarai").innerHTML = kad || `<p class="teks-kecil">Belum ada keputusan.</p>`;
+      $("olah-pemenang").innerHTML = kadOlahragawan();
     }
 
     // ---------- Pendaftaran ----------
@@ -582,6 +626,13 @@
       $("d-rumah").innerHTML = '<option value="">-- Pilih rumah sukan --</option>' + cfg.rumah.map((r) => `<option value="${esc(r.rumah)}">${esc(r.rumah)}</option>`).join("");
       $("d-ambilan").innerHTML = '<option value="">-- Pilih --</option>' + AMBILAN.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
       $("d-acara").innerHTML = cfg.acara.map((a) => `<label class="pil"><input type="checkbox" value="${esc(a)}" /> ${esc(a)}</label>`).join("");
+      $("d-acara").insertAdjacentHTML("afterend", '<p class="teks-kecil" id="d-had-ringkas"></p>');
+      $("d-acara").addEventListener("change", () => {
+        const dipilih = Array.from($("d-acara").querySelectorAll("input:checked")).map((c) => c.value);
+        const ralat = semakHadUI(dipilih);
+        $("d-had-ringkas").textContent = ringkasHad(dipilih) + (ralat ? " — " + ralat : "");
+        $("d-had-ringkas").style.color = ralat ? "#991B1B" : "";
+      });
       $("d-kepala").innerHTML = `<tr><th>Nama peserta</th><th>Jantina</th><th>Ambilan</th><th>Kelas</th>${cfg.acara.map((a) => `<th class="acara" title="${esc(a)}">${esc(a)}</th>`).join("")}</tr>`;
     }
     function tambahBaris() {
@@ -641,6 +692,14 @@
     $("d-kod").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); bukaRumah(); } });
     $("d-tambah").addEventListener("click", () => { for (let i = 0; i < 10; i++) tambahBaris(); kiraBaris(); });
     $("d-badan").addEventListener("input", kiraBaris);
+    $("d-badan").addEventListener("change", (e) => {
+      const tr = e.target.closest("tr");
+      if (!tr) return;
+      const dipilih = Array.from(tr.querySelectorAll(".f-acara:checked")).map((c) => c.value);
+      const ralat = semakHadUI(dipilih);
+      tr.querySelector(".f-nama").closest("td").classList.toggle("gagal", !!ralat);
+      tr.querySelector(".f-nama").title = ralat;
+    });
     $("d-templat").addEventListener("click", () => {
       const isi = "Rumah,Nama,Jantina,Ambilan,Kelas,Acara\r\n" + `${rumahSemasa},CONTOH NAMA BIN ABU,L,PSIMP,A1,100 m;LOMPAT JAUH\r\n`;
       const a = document.createElement("a");
@@ -670,6 +729,8 @@
       const notis = $("d-notis-pukal");
       const baris = bacaBaris().filter((b) => b.nama);
       if (!baris.length) return sahkanNotis(notis, "Tiada nama untuk disimpan.", false);
+      const bermasalah = baris.find((b) => semakHadUI(b.acara));
+      if (bermasalah) return sahkanNotis(notis, `${bermasalah.nama}: ${semakHadUI(bermasalah.acara)}`, false);
       const salah = baris.find((b) => !b.jantina || !b.ambilan || !b.kelas || !b.acara.length);
       if (salah) return sahkanNotis(notis, `Lengkapkan maklumat untuk ${salah.nama}: jantina, ambilan, kelas dan sekurang-kurangnya satu acara.`, false);
       const btn = $("d-simpan"); btn.disabled = true; btn.textContent = "Menyimpan...";
@@ -698,6 +759,8 @@
       const notis = $("d-notis-individu");
       const acara = Array.from($("d-acara").querySelectorAll("input:checked")).map((c) => c.value);
       if (!acara.length) return sahkanNotis(notis, "Pilih sekurang-kurangnya satu acara.", false);
+      const ralatHad = semakHadUI(acara);
+      if (ralatHad) return sahkanNotis(notis, ralatHad, false);
       const btn = $("d-hantar"); btn.disabled = true; btn.textContent = "Menyimpan...";
       fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ action: "daftar", rumah: rumahSemasa, kod: kodSemasa, nama: $("d-nama").value.trim(),
@@ -782,7 +845,7 @@
     $("k-hantar").addEventListener("click", () => {
       const notis = $("k-notis");
       const body = { action: "adminKeputusan", acara: $("k-acara").value, kelas: $("k-kelas").value,
-        tempat: $("k-tempat").value, rumah: $("k-rumah").value, nama: $("k-nama").value.trim(), masa: $("k-masa").value.trim() };
+        tempat: $("k-tempat").value, rumah: $("k-rumah").value, nama: $("k-nama").value.trim(), masa: $("k-masa").value.trim(), rekod: $("k-rekod").value };
       if (!body.nama) return sahkanNotis(notis, "Masukkan nama peserta.", false);
       const btn = $("k-hantar"); btn.disabled = true;
       postAdmin(body).then((res) => {
