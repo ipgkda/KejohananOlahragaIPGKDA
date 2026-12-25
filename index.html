@@ -12,21 +12,23 @@
     .kad { background: #fff; border: 1px solid #d8e1ec; border-radius: 12px; padding: 20px; }
     label.tajuk { display: block; font-weight: 600; margin: 14px 0 6px; }
     select, input[type=text] { width: 100%; padding: 10px 12px; border: 1px solid #c3cfdd; border-radius: 8px; font: inherit; box-sizing: border-box; }
-    .senarai { border: 1px solid #c3cfdd; border-radius: 8px; max-height: 280px; overflow-y: auto; margin-top: 8px; }
-    .senarai label { display: flex; gap: 10px; align-items: center; padding: 9px 12px; border-bottom: 1px solid #eef2f7; cursor: pointer; }
-    .senarai label:last-child { border-bottom: 0; }
-    .senarai label:hover { background: #f5f9ff; }
-    .senarai label.sudah { color: #8a95a3; cursor: not-allowed; }
-    .senarai .info { margin-left: auto; font-size: .85rem; color: #6b7785; }
-    .senarai .tag-sudah { margin-left: auto; font-size: .8rem; background: #eef2f7; padding: 2px 8px; border-radius: 999px; }
+    .baris { display: flex; gap: 8px; }
+    .baris > * { flex: 1; }
+    .cadangan { border: 1px solid #c3cfdd; border-radius: 8px; max-height: 220px; overflow-y: auto; margin-top: 6px; display: none; }
+    .cadangan div { padding: 9px 12px; border-bottom: 1px solid #eef2f7; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
+    .cadangan div:hover { background: #f5f9ff; }
+    .cadangan div.sudah { color: #8a95a3; cursor: not-allowed; }
+    .cadangan small { color: #6b7785; }
     .acara { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
     .acara label { font-weight: 400; margin: 0; display: flex; gap: 6px; align-items: center; }
     .btn { margin-top: 20px; background: #0b5cad; color: #fff; border: 0; padding: 12px 20px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; width: 100%; }
+    .btn.kecil { margin-top: 0; width: auto; padding: 10px 16px; }
     .btn:disabled { opacity: .6; cursor: wait; }
     .mesej { margin-top: 14px; padding: 12px; border-radius: 8px; display: none; }
     .mesej.ok { display: block; background: #d4f5e0; color: #17643a; }
     .mesej.ralat { display: block; background: #fde2e2; color: #8a1c1c; }
-    .kecil { color: #6b7785; font-size: .9rem; margin: 6px 0 0; }
+    .kecil-teks { color: #6b7785; font-size: .9rem; margin: 6px 0 0; }
+    .tidak-aktif { opacity: .55; }
   </style>
 </head>
 <body>
@@ -37,41 +39,55 @@
       <select id="rumah" required></select>
 
       <label class="tajuk" for="kod">Kod akses rumah</label>
-      <div style="display:flex;gap:8px">
+      <div class="baris">
         <input type="text" id="kod" placeholder="Masukkan kod akses rumah anda" autocomplete="off" style="text-transform:uppercase" />
-        <button type="button" id="buka" class="btn" style="margin-top:0;width:auto;padding:10px 16px">Buka</button>
+        <button type="button" id="buka" class="btn kecil">Buka</button>
       </div>
-      <p class="kecil">Kod akses diberikan kepada pengurus rumah sukan. Ia hanya membuka senarai rumah anda.</p>
+      <p class="kecil-teks">Kod akses diberikan kepada pengurus rumah sukan. Ia hanya membuka pendaftaran rumah anda.</p>
 
-      <label class="tajuk" for="cari">Cari nama peserta</label>
-      <input type="text" id="cari" placeholder="Taip sebahagian nama..." autocomplete="off" disabled />
-      <div class="senarai" id="senarai-nama"><div class="kecil" style="padding:12px">Pilih rumah sukan dahulu.</div></div>
-      <p class="kecil" id="ringkas-pilihan"></p>
+      <label class="tajuk" for="nama">Nama peserta</label>
+      <input type="text" id="nama" placeholder="Taip nama penuh (huruf besar)" autocomplete="off" disabled />
+      <div class="cadangan" id="cadangan"></div>
+
+      <div class="baris">
+        <div>
+          <label class="tajuk" for="jantina">Jantina</label>
+          <select id="jantina" disabled>
+            <option value="">-- Pilih --</option>
+            <option value="L">Lelaki</option>
+            <option value="P">Perempuan</option>
+          </select>
+        </div>
+        <div>
+          <label class="tajuk" for="ambilan">Ambilan</label>
+          <select id="ambilan" disabled></select>
+        </div>
+        <div>
+          <label class="tajuk" for="kelas">Kelas</label>
+          <input type="text" id="kelas" placeholder="contoh: A1" autocomplete="off" disabled />
+        </div>
+      </div>
 
       <label class="tajuk">Acara</label>
       <div class="acara" id="senarai-acara"></div>
 
-      <button class="btn" id="hantar" type="submit" disabled>Memuatkan...</button>
+      <button class="btn" id="hantar" type="submit" disabled>Masukkan kod akses dahulu</button>
       <div class="mesej" id="mesej" role="status"></div>
     </form>
   </main>
 
   <script>
-    // Tampal URL Web App Apps Script di sini (URL yang berakhir dengan /exec)
+    // URL Web App Apps Script (berakhir dengan /exec)
     const API_URL = "https://script.google.com/macros/s/AKfycbyLs8B3LVulFA4Cjfdr1p2xvlCrpz74IPioPWKwF7NNUvJ9EKR3Dxf6OX9FT4__3LKT/exec";
 
-    const rumahSel = document.getElementById("rumah");
-    const cariInp = document.getElementById("cari");
-    const senaraiNama = document.getElementById("senarai-nama");
-    const ringkas = document.getElementById("ringkas-pilihan");
-    const senaraiAcara = document.getElementById("senarai-acara");
-    const borang = document.getElementById("borang");
-    const btn = document.getElementById("hantar");
-    const mesej = document.getElementById("mesej");
+    const $ = (id) => document.getElementById(id);
+    const rumahSel = $("rumah"), kodInp = $("kod"), namaInp = $("nama"), cadangan = $("cadangan");
+    const jantinaSel = $("jantina"), ambilanSel = $("ambilan"), kelasInp = $("kelas");
+    const senaraiAcara = $("senarai-acara"), btn = $("hantar"), mesej = $("mesej");
 
     let rosterSemasa = [];
     let kodSemasa = "";
-    let namaDipilih = null;
+    let namaDariRoster = false;
 
     function papar(teks, ok) {
       mesej.textContent = teks;
@@ -82,48 +98,71 @@
       return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
-    function paparSenarai() {
-      const q = cariInp.value.trim().toUpperCase();
-      const senarai = rosterSemasa.filter((p) => p.nama.indexOf(q) !== -1);
-      if (rosterSemasa.length === 0) {
-        senaraiNama.innerHTML = '<div class="kecil" style="padding:12px">Tiada peserta dalam senarai rumah ini.</div>';
-        return;
-      }
-      if (senarai.length === 0) {
-        senaraiNama.innerHTML = '<div class="kecil" style="padding:12px">Tiada padanan.</div>';
-        return;
-      }
-      senaraiNama.innerHTML = senarai.map((p, i) => `
-        <label class="${p.sudahDaftar ? "sudah" : ""}">
-          <input type="radio" name="nama" value="${esc(p.nama)}" ${p.sudahDaftar ? "disabled" : ""} ${namaDipilih === p.nama ? "checked" : ""} />
-          <span>${esc(p.nama)}</span>
-          <span class="info">${esc(p.ambilan)} · ${esc(p.kelas)} · ${esc(p.jantina)}</span>
-          ${p.sudahDaftar ? '<span class="tag-sudah">Sudah daftar</span>' : ""}
-        </label>`).join("");
-      senaraiNama.querySelectorAll('input[name="nama"]').forEach((r) => {
-        r.addEventListener("change", () => {
-          namaDipilih = r.value;
-          const p = rosterSemasa.find((x) => x.nama === r.value);
-          ringkas.textContent = p ? `Dipilih: ${p.nama} (${p.ambilan}, ${p.kelas}, ${p.jantina})` : "";
-          semakButang();
-        });
-      });
+    function kemaskiniBorang() {
+      const siap = !!kodSemasa && !!rumahSel.value;
+      namaInp.disabled = !siap;
+      jantinaSel.disabled = !siap || namaDariRoster;
+      ambilanSel.disabled = !siap || namaDariRoster;
+      kelasInp.disabled = !siap || namaDariRoster;
+      btn.textContent = siap ? "Hantar Pendaftaran" : "Masukkan kod akses dahulu";
+      semakButang();
     }
 
     function semakButang() {
-      const adaAcara = senaraiAcara.querySelectorAll("input:checked").length > 0;
-      btn.disabled = !(namaDipilih && adaAcara);
-      btn.textContent = "Hantar Pendaftaran";
+      const ada = namaInp.value.trim() !== "" && jantinaSel.value !== "" && ambilanSel.value !== "" &&
+        kelasInp.value.trim() !== "" && senaraiAcara.querySelectorAll("input:checked").length > 0;
+      btn.disabled = !(ada && kodSemasa && rumahSel.value);
     }
 
-    // Muat rumah sukan dan acara
+    function paparCadangan() {
+      const q = namaInp.value.trim().toUpperCase();
+      if (!q || rosterSemasa.length === 0) { cadangan.style.display = "none"; return; }
+      const senarai = rosterSemasa.filter((p) => p.nama.indexOf(q) !== -1).slice(0, 30);
+      if (senarai.length === 0) { cadangan.style.display = "none"; return; }
+      cadangan.innerHTML = senarai.map((p) => `
+        <div class="${p.sudahDaftar ? "sudah" : ""}" data-nama="${esc(p.nama)}">
+          <span>${esc(p.nama)}</span>
+          <small>${p.sudahDaftar ? "Sudah daftar" : esc(p.ambilan) + " · " + esc(p.kelas) + " · " + esc(p.jantina)}</small>
+        </div>`).join("");
+      cadangan.style.display = "block";
+    }
+
+    cadangan.addEventListener("click", (e) => {
+      const el = e.target.closest("[data-nama]");
+      if (!el || el.classList.contains("sudah")) return;
+      const p = rosterSemasa.find((x) => x.nama === el.dataset.nama);
+      if (!p) return;
+      namaInp.value = p.nama;
+      jantinaSel.value = p.jantina;
+      ambilanSel.value = p.ambilan;
+      kelasInp.value = p.kelas;
+      namaDariRoster = true;
+      cadangan.style.display = "none";
+      kemaskiniBorang();
+    });
+
+    namaInp.addEventListener("input", () => {
+      namaInp.value = namaInp.value.toUpperCase();
+      // Jika nama ditaip semula, benarkan isi maklumat sendiri
+      namaDariRoster = false;
+      kemaskiniBorang();
+      paparCadangan();
+    });
+
+    [jantinaSel, ambilanSel, kelasInp].forEach((el) => el.addEventListener("input", semakButang));
+    jantinaSel.addEventListener("change", semakButang);
+    ambilanSel.addEventListener("change", semakButang);
+
+    // Muat rumah sukan, ambilan dan acara
     fetch(API_URL + "?action=config")
       .then((r) => r.json())
       .then((res) => {
         if (!res.ok) throw new Error(res.mesej || "Gagal memuatkan data.");
-        document.getElementById("tajuk").textContent = res.kejohanan;
+        $("tajuk").textContent = res.kejohanan;
         rumahSel.innerHTML = '<option value="">-- Pilih rumah sukan --</option>' +
           res.rumahSukan.map((r) => `<option value="${esc(r)}">${esc(r)}</option>`).join("");
+        ambilanSel.innerHTML = '<option value="">-- Pilih --</option>' +
+          res.ambilan.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
         res.acara.forEach((a, i) => {
           const lab = document.createElement("label");
           const cb = document.createElement("input");
@@ -135,67 +174,57 @@
           lab.appendChild(document.createTextNode(" " + a));
           senaraiAcara.appendChild(lab);
         });
-        btn.textContent = "Pilih rumah dan nama";
+        kemaskiniBorang();
       })
       .catch((err) => {
         btn.textContent = "Tidak dapat dimuatkan";
         papar("Ralat memuatkan data: " + err.message, false);
       });
 
-    function muatSenarai() {
+    // Buka: sahkan kod dan muat senarai rumah (pilihan)
+    function bukaRumah() {
       const rumah = rumahSel.value;
-      const kod = document.getElementById("kod").value.trim().toUpperCase();
+      const kod = kodInp.value.trim().toUpperCase();
       if (!rumah) return papar("Pilih rumah sukan dahulu.", false);
       if (!kod) return papar("Masukkan kod akses rumah.", false);
-
-      namaDipilih = null;
-      ringkas.textContent = "";
-      rosterSemasa = [];
-      cariInp.value = "";
-      cariInp.disabled = true;
-      semakButang();
-      senaraiNama.innerHTML = '<div class="kecil" style="padding:12px">Memuatkan senarai...</div>';
 
       fetch(API_URL + "?action=senarai&rumah=" + encodeURIComponent(rumah) + "&kod=" + encodeURIComponent(kod))
         .then((r) => r.json())
         .then((res) => {
-          if (!res.ok) {
-            senaraiNama.innerHTML = '<div class="kecil" style="padding:12px">Senarai tidak dibuka.</div>';
-            throw new Error(res.mesej || "Gagal memuatkan senarai.");
-          }
+          if (!res.ok) throw new Error(res.mesej || "Kod akses tidak sah.");
           kodSemasa = kod;
           rosterSemasa = res.senarai;
-          cariInp.disabled = false;
           mesej.className = "mesej";
-          paparSenarai();
+          kemaskiniBorang();
+          papar(res.senarai.length
+            ? "Kod diterima. Taip nama untuk cari dalam senarai, atau taip nama baharu."
+            : "Kod diterima. Senarai rumah masih kosong, anda boleh taip nama peserta baharu.", true);
         })
-        .catch((err) => papar("Ralat: " + err.message, false));
+        .catch((err) => {
+          kodSemasa = "";
+          rosterSemasa = [];
+          kemaskiniBorang();
+          papar("Ralat: " + err.message, false);
+        });
     }
 
-    document.getElementById("buka").addEventListener("click", muatSenarai);
-    document.getElementById("kod").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { e.preventDefault(); muatSenarai(); }
-    });
+    $("buka").addEventListener("click", bukaRumah);
+    kodInp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); bukaRumah(); } });
 
-    // Tukar rumah: kosongkan senarai sehingga kod dimasukkan semula
     rumahSel.addEventListener("change", () => {
-      namaDipilih = null;
       kodSemasa = "";
-      ringkas.textContent = "";
       rosterSemasa = [];
-      cariInp.value = "";
-      cariInp.disabled = true;
-      document.getElementById("kod").value = "";
-      senaraiNama.innerHTML = '<div class="kecil" style="padding:12px">Masukkan kod akses dan tekan Buka.</div>';
-      semakButang();
+      kodInp.value = "";
+      namaInp.value = "";
+      jantinaSel.value = ""; ambilanSel.value = ""; kelasInp.value = "";
+      namaDariRoster = false;
+      cadangan.style.display = "none";
+      kemaskiniBorang();
     });
 
-    cariInp.addEventListener("input", paparSenarai);
-
-    borang.addEventListener("submit", (e) => {
+    $("borang").addEventListener("submit", (e) => {
       e.preventDefault();
       const acara = Array.from(senaraiAcara.querySelectorAll("input:checked")).map((c) => c.value);
-      if (!namaDipilih) return papar("Pilih nama peserta.", false);
       if (acara.length === 0) return papar("Pilih sekurang-kurangnya satu acara.", false);
 
       btn.disabled = true;
@@ -205,23 +234,36 @@
       fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "daftar", rumah: rumahSel.value, kod: kodSemasa, nama: namaDipilih, acara: acara }),
+        body: JSON.stringify({
+          action: "daftar",
+          rumah: rumahSel.value,
+          kod: kodSemasa,
+          nama: namaInp.value.trim(),
+          jantina: jantinaSel.value,
+          ambilan: ambilanSel.value,
+          kelas: kelasInp.value.trim(),
+          acara: acara,
+        }),
       })
         .then((r) => r.json())
         .then((res) => {
-          if (res.ok) {
-            papar("Pendaftaran berjaya. Nombor peserta: " + res.noPeserta, true);
-            namaDipilih = null;
-            ringkas.textContent = "";
-            senaraiAcara.querySelectorAll("input").forEach((c) => (c.checked = false));
-            // muat semula senarai supaya nama yang didaftar ditanda
-            muatSenarai();
-          } else {
-            papar(res.mesej, false);
-          }
+          if (!res.ok) return papar(res.mesej, false);
+          papar("Pendaftaran berjaya. Nombor peserta: " + res.noPeserta, true);
+          // Kosongkan untuk peserta seterusnya, kekalkan rumah dan kod
+          namaInp.value = "";
+          jantinaSel.value = ""; ambilanSel.value = ""; kelasInp.value = "";
+          namaDariRoster = false;
+          senaraiAcara.querySelectorAll("input").forEach((c) => (c.checked = false));
+          // muat semula senarai supaya nama yang baru didaftar ditanda
+          fetch(API_URL + "?action=senarai&rumah=" + encodeURIComponent(rumahSel.value) + "&kod=" + encodeURIComponent(kodSemasa))
+            .then((r2) => r2.json())
+            .then((r3) => { if (r3.ok) rosterSemasa = r3.senarai; });
         })
         .catch((err) => papar("Ralat: " + err.message, false))
-        .finally(() => semakButang());
+        .finally(() => {
+          btn.textContent = "Hantar Pendaftaran";
+          semakButang();
+        });
     });
   </script>
 </body>
