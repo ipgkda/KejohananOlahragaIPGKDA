@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pendaftaran Sukan Rumah</title>
+  <style>
+    body { font-family: system-ui, "Segoe UI", Roboto, sans-serif; background: #f2f6fb; color: #1d2733; margin: 0; }
+    header { background: #0b5cad; color: #fff; padding: 16px 20px; }
+    header h1 { margin: 0; font-size: 1.2rem; }
+    main { max-width: 720px; margin: 20px auto; padding: 0 16px 40px; }
+    .kad { background: #fff; border: 1px solid #d8e1ec; border-radius: 12px; padding: 20px; }
+    label { display: block; font-weight: 600; margin: 14px 0 6px; }
+    input[type=text], select { width: 100%; padding: 10px 12px; border: 1px solid #c3cfdd; border-radius: 8px; font: inherit; box-sizing: border-box; }
+    .acara { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+    .acara label { font-weight: 400; margin: 0; display: flex; gap: 6px; align-items: center; }
+    .btn { margin-top: 20px; background: #0b5cad; color: #fff; border: 0; padding: 12px 20px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; width: 100%; }
+    .btn:disabled { opacity: .6; cursor: wait; }
+    .mesej { margin-top: 14px; padding: 12px; border-radius: 8px; display: none; }
+    .mesej.ok { display: block; background: #d4f5e0; color: #17643a; }
+    .mesej.ralat { display: block; background: #fde2e2; color: #8a1c1c; }
+  </style>
+</head>
+<body>
+  <header><h1 id="tajuk">Pendaftaran Sukan Rumah</h1></header>
+  <main>
+    <form class="kad" id="borang">
+      <label for="rumah">Rumah Sukan</label>
+      <select id="rumah" required></select>
+
+      <label for="kelas">Kelas</label>
+      <select id="kelas" required>
+        <option value="L">Lelaki</option>
+        <option value="P">Perempuan</option>
+      </select>
+
+      <label for="nama">Nama Peserta</label>
+      <input type="text" id="nama" required autocomplete="off" />
+
+      <label>Acara</label>
+      <div class="acara" id="senarai-acara"></div>
+
+      <button class="btn" id="hantar" type="submit" disabled>Memuatkan...</button>
+      <div class="mesej" id="mesej" role="status"></div>
+    </form>
+  </main>
+
+  <script>
+    // Tampal URL Web App Apps Script di sini (URL yang berakhir dengan /exec)
+    const API_URL = "https://script.google.com/macros/s/AKfycby0wKC24Ou41MQvf2lkMgiCCIPnIsi2R0HckGNLcqw9nGcWRFQBI0OvPr82nRNjhF9d/exec";
+
+    const rumahSel = document.getElementById("rumah");
+    const senarai = document.getElementById("senarai-acara");
+    const borang = document.getElementById("borang");
+    const btn = document.getElementById("hantar");
+    const mesej = document.getElementById("mesej");
+
+    function papar(teks, ok) {
+      mesej.textContent = teks;
+      mesej.className = "mesej " + (ok ? "ok" : "ralat");
+    }
+
+    // Muat rumah sukan dan acara dari API
+    fetch(API_URL + "?action=config")
+      .then((r) => r.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(res.mesej || "Gagal memuatkan data.");
+        document.getElementById("tajuk").textContent = res.kejohanan;
+        res.rumahSukan.forEach((r) => {
+          const o = document.createElement("option");
+          o.value = r;
+          o.textContent = r;
+          rumahSel.appendChild(o);
+        });
+        res.acara.forEach((a, i) => {
+          const lab = document.createElement("label");
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.value = a;
+          cb.id = "acara" + i;
+          lab.appendChild(cb);
+          lab.appendChild(document.createTextNode(" " + a));
+          senarai.appendChild(lab);
+        });
+        btn.disabled = false;
+        btn.textContent = "Hantar Pendaftaran";
+      })
+      .catch((err) => {
+        btn.textContent = "Tidak dapat dimuatkan";
+        papar("Ralat memuatkan data: " + err.message, false);
+      });
+
+    borang.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const acara = Array.from(senarai.querySelectorAll("input:checked")).map((c) => c.value);
+      if (acara.length === 0) return papar("Pilih sekurang-kurangnya satu acara.", false);
+
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+
+      // text/plain elak preflight CORS di Apps Script
+      fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "daftar",
+          rumah: rumahSel.value,
+          kelas: document.getElementById("kelas").value,
+          nama: document.getElementById("nama").value,
+          acara: acara,
+        }),
+      })
+        .then((r) => r.json())
+        .then((res) => {
+          if (res.ok) {
+            papar("Pendaftaran berjaya. Nombor peserta: " + res.noPeserta, true);
+            document.getElementById("nama").value = "";
+            senarai.querySelectorAll("input").forEach((c) => (c.checked = false));
+          } else {
+            papar(res.mesej, false);
+          }
+        })
+        .catch((err) => papar("Ralat: " + err.message, false))
+        .finally(() => {
+          btn.disabled = false;
+          btn.textContent = "Hantar Pendaftaran";
+        });
+    });
+  </script>
+</body>
+</html>
