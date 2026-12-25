@@ -2,177 +2,436 @@
 <html lang="ms">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Peraturan Kejohanan Sukan Rumah IPG Kampus Darulaman</title>
+<meta name="theme-color" content="#14201B" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&display=swap" />
 <style>
-  :root { --biru:#0B5CAD; --biru-gelap:#083F78; --latar:#F4F7FB; --sempadan:#E2E8F0; --teks:#0F172A; --teks2:#64748B; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,"Segoe UI",Roboto,sans-serif; background:var(--latar); color:var(--teks); line-height:1.7; }
-  .bar { background:var(--biru-gelap); color:#fff; padding:14px 20px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center; }
-  .bar button { background:#F5B700; border:0; padding:9px 16px; border-radius:10px; font:inherit; font-weight:700; cursor:pointer; }
-  main { max-width:860px; margin:24px auto; background:#fff; border:1px solid var(--sempadan); border-radius:16px; padding:32px 36px 48px; box-shadow:0 8px 24px rgba(15,23,42,.06); }
-  h1 { color:var(--biru-gelap); font-size:1.7rem; text-align:center; margin:0 0 6px; }
-  h2 { color:var(--biru); font-size:1.15rem; margin:28px 0 8px; padding-bottom:6px; border-bottom:2px solid #E8F1FB; }
-  p, li { font-size:1rem; }
-  ul { padding-left:22px; }
-  ul ul { padding-left:20px; }
-  blockquote { margin:12px 0; padding:10px 14px; background:#FFF8E1; border-left:4px solid #F5B700; border-radius:8px; color:#5B4A00; font-size:.92rem; }
-  .wrap { overflow:auto; margin:12px 0; border-radius:10px; border:1px solid var(--sempadan); }
-  table { width:100%; border-collapse:collapse; font-size:.93rem; }
-  th { background:var(--biru-gelap); color:#fff; text-align:left; padding:9px 12px; }
-  td { padding:8px 12px; border-top:1px solid var(--sempadan); }
-  tbody tr:nth-child(even) td { background:#FAFCFE; }
-  code { background:#EEF2F7; padding:1px 5px; border-radius:4px; }
-  @media print { .bar { display:none; } body { background:#fff; } main { box-shadow:none; border:0; margin:0; padding:0; } h2 { page-break-after:avoid; } .wrap { page-break-inside:avoid; } }
+  /* Token mengikut DESIGN.md. */
+  :root {
+    color-scheme: light;
+    --kapur: #EEF1EC; --kertas: #FFFFFF; --dakwat: #14201B; --dakwat-2: #50605A;
+    --garis: #D3DAD4; --garis-kuat: #7C8B84; --papan-teks-2: #A9B8B0; --lampu: #FFC93C;
+    /* Jalur enam rumah. Sumber warna: WARNA_RUMAH dalam index.html; ubah kedua-duanya bersama. */
+    --enam: #B10202 0 16.66%, #F2B705 0 33.33%, #0A53A8 0 50%, #11734B 0 66.66%, #5A3286 0 83.33%, #F07F2E 0;
+    --paparan: "Saira Condensed", "Bahnschrift SemiBold Condensed", "Bahnschrift", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+    --skala: 1; --jarak-besar: -.01em;
+    --fokus: var(--dakwat); --fokus-cincin: #fff;
+    --bucu: 6px;
+    --bayang-apung: 0 8px 32px rgba(20,32,27,.28);
+    --tinggi-atas: 66px; /* bar atas 60px + jalur 6px */
+  }
+  html.fon-sandaran { --skala: .88; --jarak-besar: -.03em; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { margin: 0; font: 1rem/1.65 system-ui, "Segoe UI", Roboto, sans-serif; background: var(--kapur); color: var(--dakwat); }
+  a { color: var(--dakwat); }
+  :focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; box-shadow: 0 0 0 2px var(--fokus-cincin); }
+  .gelap { --fokus: var(--lampu); --fokus-cincin: var(--dakwat); }
+  .langkau { position: absolute; left: 8px; top: -80px; z-index: 60; background: var(--lampu); color: var(--dakwat); padding: 12px 16px; border-radius: var(--bucu); font-weight: 700; }
+  .langkau:focus { top: 8px; }
+
+  /* ---------- Bar atas ---------- */
+  .atas { position: sticky; top: 0; z-index: 30; background: var(--dakwat); color: #fff; }
+  .atas::after { content: ""; display: block; height: 6px; background: linear-gradient(90deg, var(--enam)); }
+  .atas-dalam { max-width: 1160px; margin: 0 auto; padding: 0 16px; height: 60px; display: flex; align-items: center; gap: 8px; }
+  .jenama { display: flex; align-items: center; gap: 10px; margin-right: auto; min-height: 44px; color: #fff; text-decoration: none; }
+  .tanda-jenama { width: 34px; height: 34px; flex: 0 0 auto; border-radius: var(--bucu); background: linear-gradient(180deg, var(--enam)); }
+  .jenama-nama { display: grid; font-family: var(--paparan); font-stretch: condensed; text-transform: uppercase; line-height: 1; }
+  .jenama-nama b { font-size: calc(var(--skala) * 1.375rem); font-weight: 800; letter-spacing: .01em; }
+  .jenama-nama small { font-size: .8125rem; font-weight: 600; letter-spacing: .04em; color: var(--papan-teks-2); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 2px solid #fff; border-radius: var(--bucu); background: transparent; color: #fff; font-family: var(--paparan); font-stretch: condensed; font-weight: 700; font-size: calc(var(--skala) * 1.125rem); line-height: 1.15; letter-spacing: .02em; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color .12s, color .12s; }
+  .btn:hover { background: #fff; color: var(--dakwat); }
+  .btn-lampu, .btn-lampu:hover { border-color: var(--lampu); background: var(--lampu); color: var(--dakwat); }
+  .btn-lampu:hover { border-color: #FFD869; background: #FFD869; }
+
+  /* ---------- Susun atur ---------- */
+  .rangka { max-width: 1160px; margin: 0 auto; padding: 24px 16px 64px; display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 24px; align-items: start; }
+
+  /* ---------- Daftar isi ---------- */
+  .isi { position: sticky; top: calc(var(--tinggi-atas) + 16px); }
+  .isi summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; font-family: var(--paparan); font-stretch: condensed; font-weight: 800; font-size: calc(var(--skala) * 1.25rem); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
+  .isi summary::-webkit-details-marker { display: none; }
+  .isi-kini { display: none; }
+  .isi ol { list-style: none; margin: 0; padding: 0; max-height: calc(100vh - var(--tinggi-atas) - 92px); overflow-y: auto; overscroll-behavior: contain; border-top: 4px solid var(--dakwat); }
+  .isi li + li { border-top: 1px solid var(--garis); }
+  .isi a { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; align-items: center; min-height: 36px; padding: 7px 12px 7px 8px; font-size: .875rem; line-height: 1.3; text-decoration: none; transition: background-color .12s; }
+  .isi a:hover { background: var(--kertas); }
+  .isi a:focus-visible { outline-offset: -3px; }
+  .isi a .no { font-family: var(--paparan); font-weight: 700; font-size: 1rem; font-variant-numeric: tabular-nums; text-align: right; color: var(--dakwat-2); }
+  .isi a[aria-current] { background: var(--dakwat); color: #fff; font-weight: 700; --fokus: var(--lampu); --fokus-cincin: var(--dakwat); }
+  .isi a[aria-current] .no { color: var(--lampu); }
+
+  /* ---------- Teks peraturan ---------- */
+  main { min-width: 0; background: var(--kertas); border-radius: var(--bucu); padding: 0 40px 48px; }
+  main:focus { outline: none; box-shadow: none; }
+  h1, h2, th { font-family: var(--paparan); font-stretch: condensed; text-transform: uppercase; }
+  h1 { margin: 0 -40px; padding: 36px 40px 12px; border-radius: var(--bucu) var(--bucu) 0 0; background: var(--dakwat); color: #fff; font-size: calc(var(--skala) * clamp(1.875rem, 4.6vw, 3rem)); font-weight: 800; line-height: 1; letter-spacing: var(--jarak-besar); text-wrap: balance; overflow-wrap: break-word; }
+  h1 + p { position: relative; margin: 0 -40px 24px; padding: 0 40px 30px; background: var(--dakwat); color: var(--lampu); font-family: var(--paparan); font-size: calc(var(--skala) * 1.5rem); line-height: 1; letter-spacing: .04em; }
+  h1 + p::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: linear-gradient(90deg, var(--enam)); }
+  h1 + p strong { font-weight: 800; }
+  h2 { display: flex; align-items: center; gap: 12px; margin: 40px 0 16px; padding-bottom: 10px; border-bottom: 4px solid var(--dakwat); font-size: calc(var(--skala) * clamp(1.3125rem, 3vw, 1.625rem)); font-weight: 800; line-height: 1.05; scroll-margin-top: calc(var(--tinggi-atas) + 16px); }
+  h2 .no { display: grid; place-items: center; flex: 0 0 auto; min-width: 52px; height: 40px; padding: 0 6px; border-radius: var(--bucu); background: var(--dakwat); color: var(--lampu); font-variant-numeric: tabular-nums; }
+  main ul { list-style: none; margin: 0; padding: 0; max-width: 70ch; }
+  main li { position: relative; margin: 0 0 10px; padding-left: 3.25rem; overflow-wrap: break-word; }
+  main li > .no { position: absolute; left: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+  main ul ul { margin: 0 0 10px; padding-left: 3.25rem; }
+  main ul ul li { padding-left: 3.75rem; }
+  blockquote { margin: 16px 0; padding: 12px 16px; max-width: 70ch; background: var(--kapur); border-left: 6px solid var(--lampu); border-radius: var(--bucu); }
+  .ruang { padding: 1px 6px; border: 1px dashed #735000; border-radius: 4px; background: #FFF4CC; color: var(--dakwat); font-weight: 700; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  .wrap { margin: 16px 0; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.35; }
+  th { padding: 10px 12px; background: var(--dakwat); color: #fff; font-size: calc(var(--skala) * 1.0625rem); font-weight: 700; letter-spacing: .04em; text-align: left; }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--garis); font-variant-numeric: tabular-nums; }
+  tbody tr:nth-child(even) td { background: #F6F8F5; }
+  tbody tr:hover td { background: #FFF4CC; }
+  .acara th:first-child, .acara td:first-child { width: 56px; text-align: center; }
+  .acara td:first-child { color: var(--dakwat-2); }
+  .acara th:nth-child(n+3), .acara td:nth-child(n+3) { width: 104px; text-align: center; }
+  .acara td:nth-child(2) { font-weight: 600; }
+  .x { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: var(--bucu); background: var(--dakwat); color: #fff; font: 800 1.125rem/1 var(--paparan); vertical-align: middle; }
+  .campur { display: inline-block; padding: 4px 6px; border: 2px solid var(--dakwat); border-radius: var(--bucu); font-size: .8125rem; font-weight: 700; line-height: 1.2; }
+  .acara td:empty::after { content: ""; display: inline-block; width: 12px; height: 2px; background: var(--garis-kuat); vertical-align: middle; }
+  .mata { max-width: 560px; }
+  .mata td:nth-child(even) { font-family: var(--paparan); font-weight: 800; font-size: 1.375rem; }
+
+  /* ---------- Tablet dan telefon ---------- */
+  @media screen and (max-width: 899px) {
+    :root { --tinggi-atas: 62px; }
+    .atas-dalam { height: 56px; }
+    .rangka { display: block; padding: 0 0 40px; }
+    .isi { z-index: 20; top: var(--tinggi-atas); background: var(--kertas); border-bottom: 2px solid var(--dakwat); }
+    .isi summary { min-height: 48px; padding: 0 16px; font-size: calc(var(--skala) * 1.125rem); }
+    .isi summary::after { content: ""; flex: 0 0 auto; width: 9px; height: 9px; margin: -4px 4px 0 auto; border: solid var(--dakwat); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+    .isi details[open] summary::after { margin-top: 6px; transform: rotate(-135deg); }
+    .isi-kini { display: block; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--dakwat-2); font-weight: 600; letter-spacing: .02em; }
+    .isi ol { position: absolute; left: 0; right: 0; top: 100%; max-height: min(60vh, 520px); background: var(--kertas); border-top: 2px solid var(--dakwat); box-shadow: var(--bayang-apung); }
+    .isi a { min-height: 44px; padding-inline: 8px 16px; font-size: .9375rem; }
+    .isi a:hover { background: var(--kapur); }
+    .isi a[aria-current]:hover { background: var(--dakwat); }
+    main { border-radius: 0; padding: 0 16px 40px; }
+    h1 { margin: 0 -16px; padding: 28px 16px 10px; border-radius: 0; }
+    h1 + p { margin: 0 -16px 20px; padding: 0 16px 26px; }
+    h2 { margin-top: 32px; scroll-margin-top: calc(var(--tinggi-atas) + 62px); }
+  }
+  @media screen and (max-width: 599px) {
+    .jenama-nama { display: none; }
+    .btn { padding-inline: 12px; font-size: calc(var(--skala) * 1rem); }
+    main li { padding-left: 2.75rem; }
+    main ul ul { padding-left: 1rem; }
+    main ul ul li { padding-left: 3.25rem; }
+    table { font-size: .875rem; }
+    th { padding: 8px 6px; font-size: calc(var(--skala) * .9375rem); letter-spacing: .02em; }
+    td { padding: 8px 6px; }
+    .acara th:first-child, .acara td:first-child { width: 34px; padding-inline: 2px; }
+    .acara th:nth-child(n+3), .acara td:nth-child(n+3) { width: 66px; padding-inline: 2px; }
+    .campur { padding-inline: 2px; border-width: 1px; }
+  }
+  @media screen and (max-width: 359px) {
+    .tanda-jenama { display: none; }
+    .atas-dalam { padding: 0 8px; }
+    .btn { padding-inline: 8px; }
+    main { padding-inline: 10px; }
+    h1 { margin-inline: -10px; padding-inline: 10px; font-size: calc(var(--skala) * 1.625rem); }
+    h1 + p { margin-inline: -10px; padding-inline: 10px; }
+    .campur { font-size: .75rem; letter-spacing: -.02em; }
+    .acara th:nth-child(n+3), .acara td:nth-child(n+3) { width: 58px; }
+    th { padding-inline: 3px; }
+  }
+
+  /* ---------- Cetakan ---------- */
+  @page { size: A4 portrait; margin: 16mm 15mm; }
+  @media print {
+    body { background: #fff; color: #000; font-size: 10.5pt; line-height: 1.45; }
+    .atas, .langkau, .isi { display: none !important; }
+    .rangka { display: block; max-width: none; padding: 0; }
+    main { padding: 0; border-radius: 0; }
+    h1 { margin: 0; padding: 0; background: none; color: #000; font-size: 22pt; text-align: center; }
+    h1 + p { margin: 0 0 12px; padding: 6px 0 8px; background: none; border-bottom: 3px solid #000; color: #000; font-size: 14pt; text-align: center; }
+    h1 + p::after { display: none; }
+    h2 { gap: 8px; margin: 16px 0 8px; padding-bottom: 4px; border-bottom: 1.5px solid #000; font-size: 13pt; break-after: avoid; }
+    h2 .no { min-width: 0; height: auto; padding: 0; background: none; color: #000; }
+    main ul, blockquote { max-width: none; }
+    main li { margin-bottom: 4px; break-inside: avoid; orphans: 3; widows: 3; }
+    main ul ul { margin-bottom: 4px; }
+    blockquote { margin: 8px 0; padding: 6px 10px; background: none; border: 1px solid #000; border-left-width: 4px; break-inside: avoid; }
+    .ruang { padding: 0 3px; line-height: 1.2; background: none; border-color: #000; color: #000; }
+    .wrap { margin: 8px 0; overflow: visible; }
+    .mata { break-inside: avoid; }
+    table { font-size: 9.5pt; line-height: 1.25; }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; }
+    th { padding: 4px 8px; background: none; color: #000; border: 1px solid #000; }
+    td, .mata td:nth-child(even) { padding: 2px 8px; border: 1px solid #777; font-size: inherit; }
+    tbody tr:nth-child(even) td, tbody tr:hover td { background: none; }
+    .acara td:first-child { color: #000; }
+    .x { width: auto; height: auto; background: none; color: #000; font-size: 11pt; }
+    .campur { padding: 0; border: 0; font-size: inherit; }
+    .acara td:empty::after { background: #777; }
+  }
 </style>
 </head>
 <body>
-<div class="bar"><span>Peraturan Kejohanan Sukan Rumah IPG Kampus Darulaman</span><button onclick="window.print()">Cetak / Simpan PDF</button></div>
-<main>
+<a class="langkau" href="#kandungan">Langkau ke kandungan</a>
+
+<header class="atas gelap">
+  <div class="atas-dalam">
+    <a class="jenama" href="index.html" aria-label="Laman utama Sukan Rumah">
+      <span class="tanda-jenama" aria-hidden="true"></span>
+      <span class="jenama-nama" aria-hidden="true"><b>Sukan Rumah</b><small>IPG Kampus Darulaman</small></span>
+    </a>
+    <a class="btn" href="index.html">Kembali ke laman</a>
+    <button class="btn btn-lampu" type="button" onclick="window.print()">Cetak / Simpan PDF</button>
+  </div>
+</header>
+
+<div class="rangka">
+  <nav class="isi" aria-label="Kandungan peraturan">
+    <details>
+      <summary>Kandungan <span class="isi-kini" aria-hidden="true"></span></summary>
+      <ol>
+          <li><a href="#bahagian-1"><span class="no">1.0</span> <span>Peraturan am</span></a></li>
+          <li><a href="#bahagian-2"><span class="no">2.0</span> <span>Tarikh, masa dan tempat</span></a></li>
+          <li><a href="#bahagian-3"><span class="no">3.0</span> <span>Senarai acara</span></a></li>
+          <li><a href="#bahagian-4"><span class="no">4.0</span> <span>Penyertaan</span></a></li>
+          <li><a href="#bahagian-5"><span class="no">5.0</span> <span>Pendaftaran peserta</span></a></li>
+          <li><a href="#bahagian-6"><span class="no">6.0</span> <span>Menarik diri</span></a></li>
+          <li><a href="#bahagian-7"><span class="no">7.0</span> <span>Melapor diri</span></a></li>
+          <li><a href="#bahagian-8"><span class="no">8.0</span> <span>Kelayakan separuh akhir dan akhir</span></a></li>
+          <li><a href="#bahagian-9"><span class="no">9.0</span> <span>Ukuran dan jarak lompatan</span></a></li>
+          <li><a href="#bahagian-10"><span class="no">10.0</span> <span>Penentuan keputusan</span></a></li>
+          <li><a href="#bahagian-11"><span class="no">11.0</span> <span>Nombor peserta</span></a></li>
+          <li><a href="#bahagian-12"><span class="no">12.0</span> <span>Pakaian</span></a></li>
+          <li><a href="#bahagian-13"><span class="no">13.0</span> <span>Peralatan pertandingan</span></a></li>
+          <li><a href="#bahagian-14"><span class="no">14.0</span> <span>Bantahan</span></a></li>
+          <li><a href="#bahagian-15"><span class="no">15.0</span> <span>Keselamatan dan kemalangan</span></a></li>
+          <li><a href="#bahagian-16"><span class="no">16.0</span> <span>Hak Jawatankuasa Pengelola</span></a></li>
+          <li><a href="#bahagian-17"><span class="no">17.0</span> <span>Tarikh tutup pendaftaran</span></a></li>
+          <li><a href="#bahagian-18"><span class="no">18.0</span> <span>Olahragawan dan olahragawati</span></a></li>
+      </ol>
+    </details>
+  </nav>
+
+<main id="kandungan" tabindex="-1">
 <h1>PERATURAN KEJOHANAN SUKAN RUMAH IPG KAMPUS DARULAMAN</h1>
 <p><strong>TAHUN 2026</strong></p>
-<blockquote>Maklumat dalam kurungan [ ] perlu diisi oleh Jawatankuasa Pengelola sebelum diterbitkan.</blockquote>
-<h2>1.0 PERATURAN AM</h2>
+<blockquote>Maklumat dalam kurungan <mark class="ruang">[ ]</mark> perlu diisi oleh Jawatankuasa Pengelola sebelum diterbitkan.</blockquote>
+<h2 id="bahagian-1"><span class="no">1.0</span> <span>PERATURAN AM</span></h2>
 <ul>
-<li>1.1 Kejohanan ini akan dijalankan mengikut peraturan dan undang-undang Kesatuan Olahraga Malaysia (KOM) dan Peraturan Am Sukan Rumah IPG Kampus Darulaman.</li>
+<li><span class="no">1.1</span> Kejohanan ini akan dijalankan mengikut peraturan dan undang-undang Kesatuan Olahraga Malaysia (KOM) dan Peraturan Am Sukan Rumah IPG Kampus Darulaman.</li>
 </ul>
-<h2>2.0 TARIKH, MASA DAN TEMPAT KEJOHANAN</h2>
+<h2 id="bahagian-2"><span class="no">2.0</span> <span>TARIKH, MASA DAN TEMPAT KEJOHANAN</span></h2>
 <ul>
-<li>2.1 Tarikh Kejohanan: <strong>[TARIKH MULA] – [TARIKH TAMAT]</strong></li>
-<li>2.2 Masa Kejohanan: <strong>[MASA]</strong></li>
-<li>2.3 Tempat Kejohanan: <strong>[TEMPAT]</strong></li>
+<li><span class="no">2.1</span> Tarikh Kejohanan: <strong><mark class="ruang">[TARIKH MULA]</mark> – <mark class="ruang">[TARIKH TAMAT]</mark></strong></li>
+<li><span class="no">2.2</span> Masa Kejohanan: <strong><mark class="ruang">[MASA]</mark></strong></li>
+<li><span class="no">2.3</span> Tempat Kejohanan: <strong><mark class="ruang">[TEMPAT]</mark></strong></li>
 </ul>
-<h2>3.0 SENARAI ACARA YANG DIPERTANDINGKAN</h2>
-<div class="wrap"><table><thead><tr><th>BIL</th><th>ACARA</th><th>WANITA</th><th>LELAKI</th></tr></thead><tbody>
-<tr><td>1</td><td>100 M</td><td>X</td><td>X</td></tr>
-<tr><td>2</td><td>200 M</td><td>X</td><td>X</td></tr>
-<tr><td>3</td><td>400 M</td><td>X</td><td>X</td></tr>
-<tr><td>4</td><td>800 M</td><td>X</td><td>X</td></tr>
-<tr><td>5</td><td>1500 M</td><td>X</td><td>X</td></tr>
-<tr><td>6</td><td>3000 M</td><td>X</td><td></td></tr>
-<tr><td>7</td><td>5000 M</td><td></td><td>X</td></tr>
-<tr><td>8</td><td>100 M LARI BERPAGAR</td><td>X</td><td></td></tr>
-<tr><td>9</td><td>110 M LARI BERPAGAR</td><td></td><td>X</td></tr>
-<tr><td>10</td><td>400 M LARI BERPAGAR</td><td>X</td><td>X</td></tr>
-<tr><td>11</td><td>3000 M LARI BERHALANGAN</td><td>X</td><td>X</td></tr>
-<tr><td>12</td><td>3000 M JALAN KAKI</td><td>X</td><td></td></tr>
-<tr><td>13</td><td>5000 M JALAN KAKI</td><td></td><td>X</td></tr>
-<tr><td>14</td><td>LOMPAT TINGGI</td><td>X</td><td>X</td></tr>
-<tr><td>15</td><td>LOMPAT JAUH</td><td>X</td><td>X</td></tr>
-<tr><td>16</td><td>LOMPAT KIJANG</td><td>X</td><td>X</td></tr>
+<h2 id="bahagian-3"><span class="no">3.0</span> <span>SENARAI ACARA YANG DIPERTANDINGKAN</span></h2>
+<div class="wrap acara"><table><thead><tr><th scope="col">BIL</th><th scope="col">ACARA</th><th scope="col">WANITA</th><th scope="col">LELAKI</th></tr></thead><tbody>
+<tr><td>1</td><td>100 M</td><td><b class="x">X</b></td><td><b class="x">X</b></td></tr>
+<tr><td>2</td><td>200 M</td><td><b class="x">X</b></td><td><b class="x">X</b></td></tr>
+<tr><td>3</td><td>400 M</td><td><b class="x">X</b></td><td><b class="x">X</b></td></tr>
+<tr><td>4</td><td>800 M</td><td><b class="x">X</b></td><td><b class="x">X</b></td></tr>
+<tr><td>5</td><td>1500 M</td><td><b class="x">X</b></td><td><b class="x">X</b></td></tr>
+<tr><td>6</td><td>3000 M</td><td><b class="x">X</b></td><td></td></tr>
+<tr><td>7</td><td>5000 M</td><td></td><td><b class="x">X</b></td></tr>
+<tr><td>8</td><td>100 M LARI BERPAGAR</td><td><b class="x">X</b></td><td></td></tr>
+<tr><td>9</td><td>110 M LARI BERPAGAR</td><td></td><td><b class="x">X</b></td></tr>
+<tr><td>10</td><td>400 M LARI BERPAGAR</td><td><b class="x">X</b></td><td><b class="x">X</b></td></tr>
+<tr><td>11</td><td>3000 M LARI BERHALANGAN</td><td><b class="x">X</b></td><td><b class="x">X</b></td></tr>
+<tr><td>12</td><td>3000 M JALAN KAKI</td><td><b class="x">X</b></td><td></td></tr>
+<tr><td>13</td><td>5000 M JALAN KAKI</td><td></td><td><b class="x">X</b></td></tr>
+<tr><td>14</td><td>LOMPAT TINGGI</td><td><b class="x">X</b></td><td><b class="x">X</b></td></tr>
+<tr><td>15</td><td>LOMPAT JAUH</td><td><b class="x">X</b></td><td><b class="x">X</b></td></tr>
+<tr><td>16</td><td>LOMPAT KIJANG</td><td><b class="x">X</b></td><td><b class="x">X</b></td></tr>
 <tr><td>17</td><td>LOMPAT BERGALAH</td><td></td><td></td></tr>
-<tr><td>18</td><td>MELONTAR PELURU</td><td>X</td><td>X</td></tr>
-<tr><td>19</td><td>MELEMPAR CAKERA</td><td>X</td><td>X</td></tr>
-<tr><td>20</td><td>MEREJAM LEMBING</td><td>X</td><td>X</td></tr>
-<tr><td>21</td><td>4 X 100 M (berpasukan)</td><td>X</td><td>X</td></tr>
-<tr><td>22</td><td>4 X 400 M (berpasukan)</td><td>X</td><td>X</td></tr>
-<tr><td>23</td><td>4 X 100 M MIX (berpasukan)</td><td>Campuran</td><td>Campuran</td></tr>
+<tr><td>18</td><td>MELONTAR PELURU</td><td><b class="x">X</b></td><td><b class="x">X</b></td></tr>
+<tr><td>19</td><td>MELEMPAR CAKERA</td><td><b class="x">X</b></td><td><b class="x">X</b></td></tr>
+<tr><td>20</td><td>MEREJAM LEMBING</td><td><b class="x">X</b></td><td><b class="x">X</b></td></tr>
+<tr><td>21</td><td>4 X 100 M (berpasukan)</td><td><b class="x">X</b></td><td><b class="x">X</b></td></tr>
+<tr><td>22</td><td>4 X 400 M (berpasukan)</td><td><b class="x">X</b></td><td><b class="x">X</b></td></tr>
+<tr><td>23</td><td>4 X 100 M MIX (berpasukan)</td><td><span class="campur">Campuran</span></td><td><span class="campur">Campuran</span></td></tr>
 </tbody></table></div>
 <blockquote>Acara berpasukan ialah 4 x 100 m, 4 x 400 m dan 4 x 100 m (MIX).</blockquote>
-<h2>4.0 PENYERTAAN</h2>
+<h2 id="bahagian-4"><span class="no">4.0</span> <span>PENYERTAAN</span></h2>
 <ul>
-<li>4.1 Penyertaan adalah terbuka kepada semua pelajar <strong>Rumah Sukan</strong> IPG Kampus Darulaman yang disahkan oleh pengurus rumah sukan masing-masing.</li>
+<li><span class="no">4.1</span> Penyertaan adalah terbuka kepada semua pelajar <strong>Rumah Sukan</strong> IPG Kampus Darulaman yang disahkan oleh pengurus rumah sukan masing-masing.</li>
 </ul>
-<h2>5.0 PENDAFTARAN PESERTA</h2>
+<h2 id="bahagian-5"><span class="no">5.0</span> <span>PENDAFTARAN PESERTA</span></h2>
 <ul>
-<li>5.1 Semua pendaftaran peserta hendaklah dibuat melalui <strong>sistem pendaftaran dalam talian</strong> yang disediakan oleh Jawatankuasa Pengelola, menggunakan kod akses rumah sukan masing-masing.</li>
-<li>5.2 Setiap peserta dibenarkan mengambil bahagian dalam <strong>dua (2) acara individu</strong> dan <strong>dua (2) acara berpasukan</strong> sahaja.</li>
-<li>5.3 Pendaftaran peserta mengikut acara:</li>
+<li><span class="no">5.1</span> Semua pendaftaran peserta hendaklah dibuat melalui <strong>sistem pendaftaran dalam talian</strong> yang disediakan oleh Jawatankuasa Pengelola, menggunakan kod akses rumah sukan masing-masing.</li>
+<li><span class="no">5.2</span> Setiap peserta dibenarkan mengambil bahagian dalam <strong>dua (2) acara individu</strong> dan <strong>dua (2) acara berpasukan</strong> sahaja.</li>
+<li><span class="no">5.3</span> Pendaftaran peserta mengikut acara:</li>
 <ul>
-<li>5.3.1 <strong>Acara Individu</strong>: setiap rumah sukan boleh mendaftar <strong>seorang (1) peserta</strong> sahaja bagi setiap acara individu mengikut kategori masing-masing.</li>
-<li>5.3.2 <strong>Acara Lari Berganti-Ganti</strong>: setiap rumah sukan boleh mendaftar <strong>satu (1) pasukan</strong> sahaja (maksimum lima (5) peserta) bagi acara 4 x 100 m, 4 x 400 m dan 4 x 100 m (MIX) mengikut kategori masing-masing. Pasukan MIX terdiri daripada peserta lelaki dan wanita.</li>
+<li><span class="no">5.3.1</span> <strong>Acara Individu</strong>: setiap rumah sukan boleh mendaftar <strong>seorang (1) peserta</strong> sahaja bagi setiap acara individu mengikut kategori masing-masing.</li>
+<li><span class="no">5.3.2</span> <strong>Acara Lari Berganti-Ganti</strong>: setiap rumah sukan boleh mendaftar <strong>satu (1) pasukan</strong> sahaja (maksimum lima (5) peserta) bagi acara 4 x 100 m, 4 x 400 m dan 4 x 100 m (MIX) mengikut kategori masing-masing. Pasukan MIX terdiri daripada peserta lelaki dan wanita.</li>
 </ul>
-<li>5.4 Jika hanya <strong>tiga (3) atau kurang peserta</strong> mendaftar bagi sesuatu acara, acara tersebut <strong>TIDAK</strong> akan dipertandingkan.</li>
-<li>5.5 Pertukaran acara hanya boleh dibuat dalam kalangan peserta yang telah berdaftar semasa mesyuarat pengurus rumah sukan, dengan syarat mematuhi perkara 5.2 dan 5.3.</li>
+<li><span class="no">5.4</span> Jika hanya <strong>tiga (3) atau kurang peserta</strong> mendaftar bagi sesuatu acara, acara tersebut <strong>TIDAK</strong> akan dipertandingkan.</li>
+<li><span class="no">5.5</span> Pertukaran acara hanya boleh dibuat dalam kalangan peserta yang telah berdaftar semasa mesyuarat pengurus rumah sukan, dengan syarat mematuhi perkara 5.2 dan 5.3.</li>
 </ul>
-<h2>6.0 MENARIK DIRI</h2>
+<h2 id="bahagian-6"><span class="no">6.0</span> <span>MENARIK DIRI</span></h2>
 <ul>
-<li>6.1 Seorang peserta yang <strong>menarik diri</strong> daripada sesuatu acara dianggap telah menarik diri daripada semua acara yang didaftarkan, dan penyertaan peserta tersebut dalam <strong>semua acara akan dibatalkan</strong>.</li>
-<li>6.2 Peserta yang layak dalam saringan atau separuh akhir mesti bertanding dalam pusingan seterusnya atau peringkat akhir, <strong>kecuali</strong>:</li>
+<li><span class="no">6.1</span> Seorang peserta yang <strong>menarik diri</strong> daripada sesuatu acara dianggap telah menarik diri daripada semua acara yang didaftarkan, dan penyertaan peserta tersebut dalam <strong>semua acara akan dibatalkan</strong>.</li>
+<li><span class="no">6.2</span> Peserta yang layak dalam saringan atau separuh akhir mesti bertanding dalam pusingan seterusnya atau peringkat akhir, <strong>kecuali</strong>:</li>
 <ul>
-<li>6.2.1 Mendapat kebenaran daripada Referi; atau</li>
-<li>6.2.2 Disahkan oleh pihak perubatan bertauliah tentang kecederaan yang menghalang peserta bertanding.</li>
+<li><span class="no">6.2.1</span> Mendapat kebenaran daripada Referi; atau</li>
+<li><span class="no">6.2.2</span> Disahkan oleh pihak perubatan bertauliah tentang kecederaan yang menghalang peserta bertanding.</li>
 </ul>
 </ul>
-<h2>7.0 MELAPOR DIRI</h2>
+<h2 id="bahagian-7"><span class="no">7.0</span> <span>MELAPOR DIRI</span></h2>
 <ul>
-<li>7.1 Bagi acara balapan dan padang, setiap peserta dikehendaki melapor diri kepada Hakim Bilik Panggilan <strong>30 minit</strong> sebelum acara dimulakan.</li>
-<li>7.2 Sebarang perubahan atau pindaan mengenai perkara 7.1 akan dimaklumkan kemudian.</li>
+<li><span class="no">7.1</span> Bagi acara balapan dan padang, setiap peserta dikehendaki melapor diri kepada Hakim Bilik Panggilan <strong>30 minit</strong> sebelum acara dimulakan.</li>
+<li><span class="no">7.2</span> Sebarang perubahan atau pindaan mengenai perkara 7.1 akan dimaklumkan kemudian.</li>
 </ul>
-<h2>8.0 KELAYAKAN KE PERINGKAT SEPARUH AKHIR DAN AKHIR</h2>
+<h2 id="bahagian-8"><span class="no">8.0</span> <span>KELAYAKAN KE PERINGKAT SEPARUH AKHIR DAN AKHIR</span></h2>
 <ul>
-<li>8.1 Acara dengan <strong>empat (4)</strong> separuh akhir: lapan (8) peserta yang mempunyai <strong>masa terpantas</strong> layak ke peringkat akhir.</li>
-<li>8.2 Acara dengan <strong>tiga (3)</strong> separuh akhir: pemenang <strong>pertama</strong> dan <strong>kedua</strong> setiap separuh akhir, serta <strong>dua (2)</strong> peserta yang mempunyai <strong>masa terbaik</strong>, layak ke peringkat akhir.</li>
-<li>8.3 Acara dengan <strong>dua (2)</strong> separuh akhir: pemenang <strong>pertama, kedua</strong> dan <strong>ketiga</strong> setiap separuh akhir, serta <strong>dua (2)</strong> peserta yang mempunyai <strong>masa terbaik</strong>, layak ke peringkat akhir.</li>
+<li><span class="no">8.1</span> Acara dengan <strong>empat (4)</strong> separuh akhir: lapan (8) peserta yang mempunyai <strong>masa terpantas</strong> layak ke peringkat akhir.</li>
+<li><span class="no">8.2</span> Acara dengan <strong>tiga (3)</strong> separuh akhir: pemenang <strong>pertama</strong> dan <strong>kedua</strong> setiap separuh akhir, serta <strong>dua (2)</strong> peserta yang mempunyai <strong>masa terbaik</strong>, layak ke peringkat akhir.</li>
+<li><span class="no">8.3</span> Acara dengan <strong>dua (2)</strong> separuh akhir: pemenang <strong>pertama, kedua</strong> dan <strong>ketiga</strong> setiap separuh akhir, serta <strong>dua (2)</strong> peserta yang mempunyai <strong>masa terbaik</strong>, layak ke peringkat akhir.</li>
 </ul>
-<h2>9.0 UKURAN DAN JARAK ACARA LOMPATAN</h2>
+<h2 id="bahagian-9"><span class="no">9.0</span> <span>UKURAN DAN JARAK ACARA LOMPATAN</span></h2>
 <ul>
-<li>9.1 <strong>Lompat Tinggi Lelaki</strong>: untuk percubaan, ketinggian palang ialah 1.50 meter. Untuk pertandingan, palang bermula pada 1.53 meter dan dinaikkan mengikut peningkatan yang ditetapkan.</li>
-<li>9.2 <strong>Lompat Tinggi Wanita</strong>: untuk latihan, ketinggian palang ialah 1.20 meter. Untuk pertandingan, palang bermula pada 1.23 meter dan dinaikkan mengikut peningkatan yang ditetapkan.</li>
-<li>9.3 <strong>Papan lonjak Lompat Kijang</strong>: Lelaki 7 meter; Wanita 5 meter.</li>
+<li><span class="no">9.1</span> <strong>Lompat Tinggi Lelaki</strong>: untuk percubaan, ketinggian palang ialah 1.50 meter. Untuk pertandingan, palang bermula pada 1.53 meter dan dinaikkan mengikut peningkatan yang ditetapkan.</li>
+<li><span class="no">9.2</span> <strong>Lompat Tinggi Wanita</strong>: untuk latihan, ketinggian palang ialah 1.20 meter. Untuk pertandingan, palang bermula pada 1.23 meter dan dinaikkan mengikut peningkatan yang ditetapkan.</li>
+<li><span class="no">9.3</span> <strong>Papan lonjak Lompat Kijang</strong>: Lelaki 7 meter; Wanita 5 meter.</li>
 </ul>
-<h2>10.0 PENENTUAN KEPUTUSAN KEJOHANAN</h2>
+<h2 id="bahagian-10"><span class="no">10.0</span> <span>PENENTUAN KEPUTUSAN KEJOHANAN</span></h2>
 <ul>
-<li>10.1 Kedudukan rumah sukan ditentukan berdasarkan kutipan pingat <strong>emas, perak</strong> dan <strong>gangsa</strong>.</li>
-<li>10.2 Jika kedudukan <strong>seri</strong>, keputusan dibuat berdasarkan <strong>jumlah mata</strong> yang diperoleh rumah sukan yang terlibat.</li>
-<li>10.3 Mata diberikan bagi setiap acara individu dan berpasukan seperti berikut:</li>
+<li><span class="no">10.1</span> Kedudukan rumah sukan ditentukan berdasarkan kutipan pingat <strong>emas, perak</strong> dan <strong>gangsa</strong>.</li>
+<li><span class="no">10.2</span> Jika kedudukan <strong>seri</strong>, keputusan dibuat berdasarkan <strong>jumlah mata</strong> yang diperoleh rumah sukan yang terlibat.</li>
+<li><span class="no">10.3</span> Mata diberikan bagi setiap acara individu dan berpasukan seperti berikut:</li>
 </ul>
-<div class="wrap"><table><thead><tr><th>Kedudukan</th><th>Mata</th><th>Kedudukan</th><th>Mata</th></tr></thead><tbody>
+<div class="wrap mata"><table><thead><tr><th scope="col">Kedudukan</th><th scope="col">Mata</th><th scope="col">Kedudukan</th><th scope="col">Mata</th></tr></thead><tbody>
 <tr><td>Pertama</td><td>9</td><td>Kelima</td><td>4</td></tr>
 <tr><td>Kedua</td><td>7</td><td>Keenam</td><td>3</td></tr>
 <tr><td>Ketiga</td><td>6</td><td>Ketujuh</td><td>2</td></tr>
 <tr><td>Keempat</td><td>5</td><td>Kelapan</td><td>1</td></tr>
 </tbody></table></div>
-<h2>11.0 NOMBOR PESERTA</h2>
+<h2 id="bahagian-11"><span class="no">11.0</span> <span>NOMBOR PESERTA</span></h2>
 <ul>
-<li>11.1 Nombor peserta hendaklah dipakai mengikut peraturan KOM dan dipinkan dengan kemas.</li>
-<li>11.2 Penggunaan abjad hanya untuk acara lari berganti-ganti, mengikut ketetapan Jawatankuasa Pengelola.</li>
-<li>11.3 Nombor peserta dan pin akan disediakan oleh Urus Setia Kejohanan.</li>
-<li>11.4 Peserta lelaki memakai nombor berwarna <strong>hitam</strong>, dan peserta wanita memakai nombor berwarna <strong>merah</strong>.</li>
-<li>11.5 Bagi acara lari berganti-ganti, peserta <strong>wajib</strong> memakai nombor sendiri dan abjad pasukan mengikut warna yang ditetapkan.</li>
+<li><span class="no">11.1</span> Nombor peserta hendaklah dipakai mengikut peraturan KOM dan dipinkan dengan kemas.</li>
+<li><span class="no">11.2</span> Penggunaan abjad hanya untuk acara lari berganti-ganti, mengikut ketetapan Jawatankuasa Pengelola.</li>
+<li><span class="no">11.3</span> Nombor peserta dan pin akan disediakan oleh Urus Setia Kejohanan.</li>
+<li><span class="no">11.4</span> Peserta lelaki memakai nombor berwarna <strong>hitam</strong>, dan peserta wanita memakai nombor berwarna <strong>merah</strong>.</li>
+<li><span class="no">11.5</span> Bagi acara lari berganti-ganti, peserta <strong>wajib</strong> memakai nombor sendiri dan abjad pasukan mengikut warna yang ditetapkan.</li>
 </ul>
-<h2>12.0 PAKAIAN</h2>
+<h2 id="bahagian-12"><span class="no">12.0</span> <span>PAKAIAN</span></h2>
 <ul>
-<li>12.1 Semua peserta mesti berpakaian sukan yang kemas pada setiap kali menyertai acara.</li>
-<li>12.2 Semasa <strong>acara berjalan kaki</strong>, peserta dikehendaki memakai pakaian sukan yang membolehkan hakim melihat pergerakan lutut, seperti seluar tights.</li>
-<li>12.3 Semasa menerima hadiah, setiap peserta dikehendaki memakai pakaian rasmi rumah sukan serta kasut sukan dan tidak memakai topi.</li>
+<li><span class="no">12.1</span> Semua peserta mesti berpakaian sukan yang kemas pada setiap kali menyertai acara.</li>
+<li><span class="no">12.2</span> Semasa <strong>acara berjalan kaki</strong>, peserta dikehendaki memakai pakaian sukan yang membolehkan hakim melihat pergerakan lutut, seperti seluar tights.</li>
+<li><span class="no">12.3</span> Semasa menerima hadiah, setiap peserta dikehendaki memakai pakaian rasmi rumah sukan serta kasut sukan dan tidak memakai topi.</li>
 </ul>
-<h2>13.0 PERALATAN PERTANDINGAN</h2>
+<h2 id="bahagian-13"><span class="no">13.0</span> <span>PERALATAN PERTANDINGAN</span></h2>
 <ul>
-<li>13.1 Semua peralatan pertandingan disediakan oleh Urus Setia Kejohanan, kecuali perkara yang dibenarkan dalam peraturan KOM di mana Pengurus Teknik berkuasa membenarkan peserta menggunakan alat sendiri dalam keadaan tertentu.</li>
-<li>13.2 Peserta yang hendak menggunakan peralatan sendiri hendaklah menyerahkannya kepada Pengurus Teknik sekurang-kurangnya <strong>24 jam</strong> sebelum acara.</li>
-<li>13.3 Kasut spike disediakan oleh rumah sukan masing-masing dan tertakluk kepada peraturan KOM.</li>
+<li><span class="no">13.1</span> Semua peralatan pertandingan disediakan oleh Urus Setia Kejohanan, kecuali perkara yang dibenarkan dalam peraturan KOM di mana Pengurus Teknik berkuasa membenarkan peserta menggunakan alat sendiri dalam keadaan tertentu.</li>
+<li><span class="no">13.2</span> Peserta yang hendak menggunakan peralatan sendiri hendaklah menyerahkannya kepada Pengurus Teknik sekurang-kurangnya <strong>24 jam</strong> sebelum acara.</li>
+<li><span class="no">13.3</span> Kasut spike disediakan oleh rumah sukan masing-masing dan tertakluk kepada peraturan KOM.</li>
 </ul>
-<h2>14.0 BANTAHAN</h2>
+<h2 id="bahagian-14"><span class="no">14.0</span> <span>BANTAHAN</span></h2>
 <ul>
-<li>14.1 Sebarang bantahan secara lisan hendaklah dibuat kepada Referi sebaik sahaja sesuatu acara tamat.</li>
-<li>14.2 Jika masih tidak berpuas hati dengan keputusan Referi, bantahan seterusnya dibuat mengikut Peraturan Am Sukan Rumah IPG Kampus Darulaman.</li>
-<li>14.3 <strong>Bantahan bertulis</strong> kepada Juri Rayuan hendaklah dibuat dalam tempoh <strong>30 minit</strong> daripada pengumuman rasmi keputusan acara, berserta wang <strong>RM [JUMLAH]</strong>.</li>
+<li><span class="no">14.1</span> Sebarang bantahan secara lisan hendaklah dibuat kepada Referi sebaik sahaja sesuatu acara tamat.</li>
+<li><span class="no">14.2</span> Jika masih tidak berpuas hati dengan keputusan Referi, bantahan seterusnya dibuat mengikut Peraturan Am Sukan Rumah IPG Kampus Darulaman.</li>
+<li><span class="no">14.3</span> <strong>Bantahan bertulis</strong> kepada Juri Rayuan hendaklah dibuat dalam tempoh <strong>30 minit</strong> daripada pengumuman rasmi keputusan acara, berserta wang <strong>RM <mark class="ruang">[JUMLAH]</mark></strong>.</li>
 </ul>
-<h2>15.0 KESELAMATAN DAN KEMALANGAN</h2>
+<h2 id="bahagian-15"><span class="no">15.0</span> <span>KESELAMATAN DAN KEMALANGAN</span></h2>
 <ul>
-<li>15.1 Rujuk Peraturan Am Sukan Rumah IPG Kampus Darulaman.</li>
+<li><span class="no">15.1</span> Rujuk Peraturan Am Sukan Rumah IPG Kampus Darulaman.</li>
 </ul>
-<h2>16.0 HAK JAWATANKUASA PENGELOLA</h2>
+<h2 id="bahagian-16"><span class="no">16.0</span> <span>HAK JAWATANKUASA PENGELOLA</span></h2>
 <ul>
-<li>16.1 Setiap acara akan dimulakan mengikut tarikh, masa dan tempat yang dinyatakan dalam atur cara. Jika perlu, Jawatankuasa Pengelola berhak membuat sebarang pindaan.</li>
-<li>16.2 Jawatankuasa Pengelola berhak membuat keputusan atas apa-apa perkara yang tidak dinyatakan dalam peraturan ini.</li>
+<li><span class="no">16.1</span> Setiap acara akan dimulakan mengikut tarikh, masa dan tempat yang dinyatakan dalam atur cara. Jika perlu, Jawatankuasa Pengelola berhak membuat sebarang pindaan.</li>
+<li><span class="no">16.2</span> Jawatankuasa Pengelola berhak membuat keputusan atas apa-apa perkara yang tidak dinyatakan dalam peraturan ini.</li>
 </ul>
-<h2>17.0 TARIKH TUTUP PENDAFTARAN</h2>
+<h2 id="bahagian-17"><span class="no">17.0</span> <span>TARIKH TUTUP PENDAFTARAN</span></h2>
 <ul>
-<li>17.1 Semua pendaftaran peserta mesti dibuat sebelum atau pada <strong>[TARIKH TUTUP] pukul [MASA]</strong>.</li>
-<li>17.2 Pendaftaran dibuat melalui pautan: <strong>[URL LAMAN PENDAFTARAN]</strong>.</li>
+<li><span class="no">17.1</span> Semua pendaftaran peserta mesti dibuat sebelum atau pada <strong><mark class="ruang">[TARIKH TUTUP]</mark> pukul <mark class="ruang">[MASA]</mark></strong>.</li>
+<li><span class="no">17.2</span> Pendaftaran dibuat melalui pautan: <strong><mark class="ruang">[URL LAMAN PENDAFTARAN]</mark></strong>.</li>
 </ul>
-<h2>18.0 ANUGERAH OLAHRAGAWAN DAN OLAHRAGAWATI</h2>
+<h2 id="bahagian-18"><span class="no">18.0</span> <span>ANUGERAH OLAHRAGAWAN DAN OLAHRAGAWATI</span></h2>
 <ul>
-<li>18.1 Penentuan pemenang anugerah adalah berdasarkan kriteria berikut:</li>
+<li><span class="no">18.1</span> Penentuan pemenang anugerah adalah berdasarkan kriteria berikut:</li>
 <ul>
-<li>18.1.1 Peserta terbaik akan dinilai berdasarkan <strong>rekod baru</strong> yang diperbaharui (mengikut ranking kejohanan KOM, Kejohanan Sekolah ASEAN, MSSM), dan jumlah rekod yang diperbaharui dengan mengambil kira bilangan pingat emas, perak dan gangsa dalam <strong>acara individu</strong>. Jika kedudukan sama, usia rekod diambil kira.</li>
-<li>18.1.2 Jika tiada rekod diatasi atau dicatat, jumlah pungutan pingat <strong>emas</strong>, kemudian <strong>perak</strong>, kemudian <strong>gangsa</strong> dalam acara individu akan diambil kira.</li>
-<li>18.1.3 Jika pungutan pingat emas masih sama, pungutan pingat perak dan gangsa dalam acara individu akan diambil kira. Jika kedudukan masih sama, keputusan dibuat berdasarkan <strong>Jadual Mengira Mata WA</strong> bagi pencapaian terbaik setiap peserta. Bagi acara yang tiada dalam Jadual Mengira Mata WA, penentuan pemenang dibuat oleh <strong>Panel Pemilihan</strong>.</li>
+<li><span class="no">18.1.1</span> Peserta terbaik akan dinilai berdasarkan <strong>rekod baru</strong> yang diperbaharui (mengikut ranking kejohanan KOM, Kejohanan Sekolah ASEAN, MSSM), dan jumlah rekod yang diperbaharui dengan mengambil kira bilangan pingat emas, perak dan gangsa dalam <strong>acara individu</strong>. Jika kedudukan sama, usia rekod diambil kira.</li>
+<li><span class="no">18.1.2</span> Jika tiada rekod diatasi atau dicatat, jumlah pungutan pingat <strong>emas</strong>, kemudian <strong>perak</strong>, kemudian <strong>gangsa</strong> dalam acara individu akan diambil kira.</li>
+<li><span class="no">18.1.3</span> Jika pungutan pingat emas masih sama, pungutan pingat perak dan gangsa dalam acara individu akan diambil kira. Jika kedudukan masih sama, keputusan dibuat berdasarkan <strong>Jadual Mengira Mata WA</strong> bagi pencapaian terbaik setiap peserta. Bagi acara yang tiada dalam Jadual Mengira Mata WA, penentuan pemenang dibuat oleh <strong>Panel Pemilihan</strong>.</li>
 </ul>
-<li>18.2 Anugerah <strong>Olahragawan</strong> dan <strong>Olahragawati</strong> diberikan kepada peserta terbaik keseluruhan, lelaki dan perempuan.</li>
+<li><span class="no">18.2</span> Anugerah <strong>Olahragawan</strong> dan <strong>Olahragawati</strong> diberikan kepada peserta terbaik keseluruhan, lelaki dan perempuan.</li>
 </ul>
 </main>
+</div>
+
+<script>
+  // Daftar isi: terbuka di desktop, boleh dibuka dan ditutup di telefon, dan menanda bahagian yang sedang dibaca.
+  (function () {
+    var isi = document.querySelector(".isi details"), ringkasan = isi.querySelector("summary"),
+      kini = isi.querySelector(".isi-kini"), senarai = isi.querySelector("ol"),
+      pautan = senarai.querySelectorAll("a"), tajuk = document.querySelectorAll("main h2"),
+      telefon = matchMedia("(max-width: 899px)"), aktif = -1, menunggu = false;
+
+    function susun() {
+      isi.open = !telefon.matches;
+      ringkasan.tabIndex = telefon.matches ? 0 : -1;
+    }
+    ringkasan.addEventListener("click", function (e) { if (!telefon.matches) e.preventDefault(); });
+    telefon.addEventListener("change", susun);
+    senarai.addEventListener("click", function (e) { if (telefon.matches && e.target.closest("a")) isi.open = false; });
+    document.addEventListener("click", function (e) { if (telefon.matches && !isi.contains(e.target)) isi.open = false; });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && telefon.matches && isi.open) { isi.open = false; ringkasan.focus(); }
+    });
+
+    function tanda() {
+      menunggu = false;
+      var had = parseFloat(getComputedStyle(tajuk[0]).scrollMarginTop) + 24, i = -1;
+      for (var n = 0; n < tajuk.length; n++) if (tajuk[n].getBoundingClientRect().top <= had) i = n;
+      // Bahagian terakhir tidak boleh sampai ke atas skrin: ikut pautan yang dipilih, atau yang terakhir.
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+        var pilihan = Array.prototype.findIndex.call(tajuk, function (h) { return "#" + h.id === location.hash; });
+        i = pilihan > i ? pilihan : tajuk.length - 1;
+      }
+      if (i === aktif) return;
+      if (aktif >= 0) pautan[aktif].removeAttribute("aria-current");
+      aktif = i;
+      kini.textContent = i < 0 ? "" : pautan[i].textContent;
+      if (i < 0) return;
+      pautan[i].setAttribute("aria-current", "location");
+      if (!telefon.matches) {
+        var a = pautan[i].getBoundingClientRect(), s = senarai.getBoundingClientRect();
+        if (a.top < s.top || a.bottom > s.bottom) senarai.scrollTop += a.top - s.top - s.height / 2;
+      }
+    }
+    function jadual() { if (!menunggu) { menunggu = true; requestAnimationFrame(tanda); } }
+    addEventListener("scroll", jadual, { passive: true });
+    addEventListener("resize", jadual);
+    addEventListener("hashchange", function () { aktif >= 0 && pautan[aktif].removeAttribute("aria-current"); aktif = -1; jadual(); });
+    susun();
+    tanda();
+  })();
+
+  // Sama seperti laman utama: jika Saira Condensed tiada dalam 3 s, kecilkan saiz paparan.
+  (function () {
+    if (!document.fonts) return;
+    var akar = document.documentElement, had = Date.now() + 3000;
+    function ada() {
+      return Promise.race([
+        document.fonts.load('800 1em "Saira Condensed"').then(function (f) { return f.length > 0; }, function () { return false; }),
+        new Promise(function (r) { setTimeout(function () { r(false); }, 250); })
+      ]);
+    }
+    function semak() {
+      ada().then(function (ok) {
+        if (ok) return akar.classList.remove("fon-sandaran");
+        if (Date.now() < had) return void setTimeout(semak, 200);
+        akar.classList.add("fon-sandaran");
+      });
+    }
+    document.fonts.addEventListener("loadingdone", function () { ada().then(function (ok) { if (ok) akar.classList.remove("fon-sandaran"); }); });
+    semak();
+  })();
+</script>
 </body>
 </html>
