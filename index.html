@@ -36,6 +36,13 @@
       <label class="tajuk" for="rumah">Rumah Sukan</label>
       <select id="rumah" required></select>
 
+      <label class="tajuk" for="kod">Kod akses rumah</label>
+      <div style="display:flex;gap:8px">
+        <input type="text" id="kod" placeholder="Masukkan kod akses rumah anda" autocomplete="off" style="text-transform:uppercase" />
+        <button type="button" id="buka" class="btn" style="margin-top:0;width:auto;padding:10px 16px">Buka</button>
+      </div>
+      <p class="kecil">Kod akses diberikan kepada pengurus rumah sukan. Ia hanya membuka senarai rumah anda.</p>
+
       <label class="tajuk" for="cari">Cari nama peserta</label>
       <input type="text" id="cari" placeholder="Taip sebahagian nama..." autocomplete="off" disabled />
       <div class="senarai" id="senarai-nama"><div class="kecil" style="padding:12px">Pilih rumah sukan dahulu.</div></div>
@@ -63,6 +70,7 @@
     const mesej = document.getElementById("mesej");
 
     let rosterSemasa = [];
+    let kodSemasa = "";
     let namaDipilih = null;
 
     function papar(teks, ok) {
@@ -134,27 +142,52 @@
         papar("Ralat memuatkan data: " + err.message, false);
       });
 
-    // Pilih rumah: muat roster rumah itu
-    rumahSel.addEventListener("change", () => {
+    function muatSenarai() {
+      const rumah = rumahSel.value;
+      const kod = document.getElementById("kod").value.trim().toUpperCase();
+      if (!rumah) return papar("Pilih rumah sukan dahulu.", false);
+      if (!kod) return papar("Masukkan kod akses rumah.", false);
+
       namaDipilih = null;
       ringkas.textContent = "";
       rosterSemasa = [];
       cariInp.value = "";
-      cariInp.disabled = !rumahSel.value;
+      cariInp.disabled = true;
       semakButang();
-      if (!rumahSel.value) {
-        senaraiNama.innerHTML = '<div class="kecil" style="padding:12px">Pilih rumah sukan dahulu.</div>';
-        return;
-      }
       senaraiNama.innerHTML = '<div class="kecil" style="padding:12px">Memuatkan senarai...</div>';
-      fetch(API_URL + "?action=senarai&rumah=" + encodeURIComponent(rumahSel.value))
+
+      fetch(API_URL + "?action=senarai&rumah=" + encodeURIComponent(rumah) + "&kod=" + encodeURIComponent(kod))
         .then((r) => r.json())
         .then((res) => {
-          if (!res.ok) throw new Error(res.mesej || "Gagal memuatkan senarai.");
+          if (!res.ok) {
+            senaraiNama.innerHTML = '<div class="kecil" style="padding:12px">Senarai tidak dibuka.</div>';
+            throw new Error(res.mesej || "Gagal memuatkan senarai.");
+          }
+          kodSemasa = kod;
           rosterSemasa = res.senarai;
+          cariInp.disabled = false;
+          mesej.className = "mesej";
           paparSenarai();
         })
         .catch((err) => papar("Ralat: " + err.message, false));
+    }
+
+    document.getElementById("buka").addEventListener("click", muatSenarai);
+    document.getElementById("kod").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); muatSenarai(); }
+    });
+
+    // Tukar rumah: kosongkan senarai sehingga kod dimasukkan semula
+    rumahSel.addEventListener("change", () => {
+      namaDipilih = null;
+      kodSemasa = "";
+      ringkas.textContent = "";
+      rosterSemasa = [];
+      cariInp.value = "";
+      cariInp.disabled = true;
+      document.getElementById("kod").value = "";
+      senaraiNama.innerHTML = '<div class="kecil" style="padding:12px">Masukkan kod akses dan tekan Buka.</div>';
+      semakButang();
     });
 
     cariInp.addEventListener("input", paparSenarai);
@@ -172,7 +205,7 @@
       fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "daftar", rumah: rumahSel.value, nama: namaDipilih, acara: acara }),
+        body: JSON.stringify({ action: "daftar", rumah: rumahSel.value, kod: kodSemasa, nama: namaDipilih, acara: acara }),
       })
         .then((r) => r.json())
         .then((res) => {
@@ -182,7 +215,7 @@
             ringkas.textContent = "";
             senaraiAcara.querySelectorAll("input").forEach((c) => (c.checked = false));
             // muat semula senarai supaya nama yang didaftar ditanda
-            rumahSel.dispatchEvent(new Event("change"));
+            muatSenarai();
           } else {
             papar(res.mesej, false);
           }
