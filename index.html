@@ -3,152 +3,395 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pendaftaran Sukan Rumah</title>
+  <title>Sukan Rumah IPG Kampus Darulaman</title>
   <style>
-    body { font-family: system-ui, "Segoe UI", Roboto, sans-serif; background: #f2f6fb; color: #1d2733; margin: 0; }
-    header { background: #0b5cad; color: #fff; padding: 16px 20px; }
-    header h1 { margin: 0; font-size: 1.2rem; }
-    main { max-width: 1100px; margin: 20px auto; padding: 0 16px 40px; }
-    .kad { background: #fff; border: 1px solid #d8e1ec; border-radius: 12px; padding: 20px; margin-bottom: 18px; }
-    .kad h2 { margin: 0 0 10px; font-size: 1.05rem; color: #0b5cad; }
-    label.tajuk { display: block; font-weight: 600; margin: 14px 0 6px; }
-    select, input[type=text], input[type=file], textarea { width: 100%; padding: 10px 12px; border: 1px solid #c3cfdd; border-radius: 8px; font: inherit; box-sizing: border-box; }
+    :root {
+      --biru: #0B5CAD; --biru-gelap: #083F78; --biru-muda: #E8F1FB;
+      --hijau: #1F9D55; --kuning: #F5B700; --merah: #DC2626;
+      --latar: #F4F7FB; --kad: #FFFFFF; --sempadan: #E2E8F0;
+      --teks: #0F172A; --teks2: #64748B;
+      --bayang: 0 1px 2px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.06);
+      --bucu: 16px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, "Segoe UI", Roboto, sans-serif; background: var(--latar); color: var(--teks); line-height: 1.5; }
+    a { color: var(--biru); text-decoration: none; }
+
+    /* Navigasi */
+    .nav { position: sticky; top: 0; z-index: 20; background: #fff; box-shadow: var(--bayang); }
+    .nav-dalam { max-width: 1120px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .logo { font-weight: 700; color: var(--biru-gelap); margin-right: auto; display: flex; align-items: center; gap: 8px; }
+    .logo span.ikon { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, var(--biru), var(--hijau)); display: inline-grid; place-items: center; color: #fff; font-size: 16px; }
+    .menu { display: flex; gap: 4px; flex-wrap: wrap; }
+    .menu a { padding: 8px 14px; border-radius: 999px; color: var(--teks2); font-weight: 600; font-size: .95rem; transition: all .15s; }
+    .menu a:hover { color: var(--biru); background: var(--biru-muda); }
+    .menu a.aktif { color: #fff; background: var(--biru); }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 56px; }
+    .view { display: none; animation: naik .18s ease-out; }
+    .view.aktif { display: block; }
+    @keyframes naik { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .view { animation: none; } }
+
+    h1 { font-size: 1.9rem; margin: 0 0 6px; letter-spacing: -.01em; }
+    h2 { font-size: 1.25rem; margin: 0 0 12px; }
+    .subtajuk { color: var(--teks2); margin: 0 0 20px; }
+
+    /* Hero */
+    .hero { background: linear-gradient(135deg, var(--biru) 0%, var(--biru-gelap) 60%, #0E7C4A 140%); color: #fff; border-radius: 20px; padding: 36px 28px; position: relative; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; right: -60px; top: -60px; width: 240px; height: 240px; border-radius: 50%; background: rgba(255,255,255,.08); }
+    .hero h1 { color: #fff; font-size: 2.1rem; }
+    .hero p { color: #DCE9F7; margin: 0 0 20px; max-width: 620px; }
+    .hero .tindakan { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 10px; padding: 11px 18px; font: inherit; font-weight: 600; cursor: pointer; transition: all .15s; text-decoration: none; }
+    .btn-utama { background: var(--biru); color: #fff; }
+    .btn-utama:hover { background: var(--biru-gelap); }
+    .btn-kuning { background: var(--kuning); color: #3B2F00; }
+    .btn-kuning:hover { filter: brightness(.95); }
+    .btn-sekunder { background: var(--biru-muda); color: var(--biru); }
+    .btn-sekunder:hover { background: #d7e8fa; }
+    .btn-hantu { background: transparent; color: var(--teks2); }
+    .btn-hantu:hover { color: var(--teks); }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn-penuh { width: 100%; }
+    .btn-kecil { padding: 8px 12px; font-size: .9rem; }
+
+    /* Statistik dan kad */
+    .grid { display: grid; gap: 16px; }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .grid-acara { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+    .kad { background: var(--kad); border: 1px solid var(--sempadan); border-radius: var(--bucu); padding: 20px; box-shadow: var(--bayang); }
+    .statistik { display: flex; flex-direction: column; gap: 4px; margin-top: 24px; }
+    .statistik .nilai { font-size: 1.8rem; font-weight: 700; color: var(--biru-gelap); }
+    .statistik .label { color: var(--teks2); font-size: .9rem; }
+    .seksyen { margin-top: 32px; }
+    .seksyen-kepala { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .acara-kad { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    .acara-kad .titik { width: 10px; height: 10px; border-radius: 50%; background: var(--biru); }
+
+    /* Jadual */
+    .jadual { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .95rem; }
+    .jadual th { text-align: left; background: var(--biru-gelap); color: #fff; font-weight: 600; padding: 10px 12px; position: sticky; top: 0; }
+    .jadual th:first-child { border-top-left-radius: 10px; }
+    .jadual th:last-child { border-top-right-radius: 10px; }
+    .jadual td { padding: 10px 12px; border-bottom: 1px solid var(--sempadan); }
+    .jadual tbody tr:nth-child(even) td { background: #FAFCFE; }
+    .jadual tbody tr:hover td { background: var(--biru-muda); }
+    .jadual .tengah { text-align: center; }
+    .jadual .pingat-emas { font-weight: 700; color: #B7791F; }
+    .wrap-jadual { overflow: auto; border-radius: var(--bucu); border: 1px solid var(--sempadan); background: #fff; box-shadow: var(--bayang); }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .8rem; background: var(--sempadan); color: var(--teks2); }
+    .badge.hijau { background: #DCFCE7; color: #166534; }
+
+    /* Borang */
+    label.tajuk { display: block; font-weight: 600; font-size: .92rem; margin: 14px 0 6px; }
+    input[type=text], input[type=password], select, textarea { width: 100%; padding: 11px 12px; border: 1px solid #CBD5E1; border-radius: 10px; font: inherit; background: #fff; color: var(--teks); transition: box-shadow .15s, border-color .15s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--biru); box-shadow: 0 0 0 3px rgba(11,92,173,.18); }
     textarea { min-height: 120px; font-family: Consolas, monospace; font-size: .9rem; }
-    .baris { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; }
-    .baris > * { flex: 1; min-width: 140px; }
+    .baris { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+    .baris > * { flex: 1; min-width: 150px; }
     .baris > .kecil { flex: 0 0 auto; min-width: 0; }
-    .btn { background: #0b5cad; color: #fff; border: 0; padding: 11px 18px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; }
-    .btn.lembut { background: #eef2f7; color: #0b5cad; }
-    .btn:disabled { opacity: .6; cursor: wait; }
-    .btn.penuh { width: 100%; margin-top: 16px; }
-    .mesej { margin-top: 14px; padding: 12px; border-radius: 8px; display: none; white-space: pre-line; }
-    .mesej.ok { display: block; background: #d4f5e0; color: #17643a; }
-    .mesej.ralat { display: block; background: #fde2e2; color: #8a1c1c; }
-    .kecil-teks { color: #6b7785; font-size: .9rem; margin: 6px 0 0; }
-    .tidak-ada { display: none; }
-    .aktif { display: block; }
+    .teks-kecil { color: var(--teks2); font-size: .88rem; margin: 6px 0 0; }
+    .langkah { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .langkah .no { width: 28px; height: 28px; border-radius: 50%; background: var(--biru); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .9rem; flex: 0 0 auto; }
+
     /* Jadual pukal */
-    .jadual-wrap { overflow: auto; max-height: 460px; border: 1px solid #c3cfdd; border-radius: 8px; margin-top: 12px; }
+    .wrap-pukal { overflow: auto; max-height: 460px; border: 1px solid var(--sempadan); border-radius: 10px; margin-top: 12px; }
     table.pukal { border-collapse: collapse; font-size: .88rem; min-width: 100%; }
-    table.pukal th, table.pukal td { border-bottom: 1px solid #e5ebf2; border-right: 1px solid #eef2f7; padding: 4px 6px; white-space: nowrap; background: #fff; }
-    table.pukal thead th { position: sticky; top: 0; background: #0b5cad; color: #fff; z-index: 2; font-weight: 600; }
-    table.pukal thead th.acara { writing-mode: vertical-rl; transform: rotate(180deg); padding: 8px 4px; max-width: 28px; font-size: .78rem; }
+    table.pukal th, table.pukal td { border-bottom: 1px solid #EEF2F7; border-right: 1px solid #F1F5F9; padding: 4px 6px; white-space: nowrap; background: #fff; }
+    table.pukal thead th { position: sticky; top: 0; background: var(--biru); color: #fff; z-index: 2; font-weight: 600; }
+    table.pukal thead th.acara { writing-mode: vertical-rl; transform: rotate(180deg); padding: 10px 4px; font-size: .78rem; }
     table.pukal td.acara { text-align: center; }
     table.pukal td.nama { min-width: 260px; }
-    table.pukal td.nama input { width: 100%; padding: 6px; border: 1px solid #c3cfdd; border-radius: 6px; font: inherit; box-sizing: border-box; }
-    table.pukal td select, table.pukal td input.kecil-input { padding: 5px; border: 1px solid #c3cfdd; border-radius: 6px; font: inherit; }
+    table.pukal td.nama input { width: 100%; padding: 7px; border: 1px solid #CBD5E1; border-radius: 8px; font: inherit; }
+    table.pukal td select, table.pukal td input.kecil-input { padding: 6px; border: 1px solid #CBD5E1; border-radius: 8px; font: inherit; }
     table.pukal td input.kecil-input { width: 80px; }
-    table.pukal td.gagal { background: #fde2e2; }
-    .ringkas { margin-top: 8px; color: #6b7785; font-size: .9rem; }
+    table.pukal td.gagal { background: #FEE2E2; }
+
+    /* Notis */
+    .notis { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: .95rem; white-space: pre-line; }
+    .notis.ok { display: block; background: #DCFCE7; color: #166534; }
+    .notis.ralat { display: block; background: #FEE2E2; color: #991B1B; }
+
+    /* Admin */
+    .admin-tab { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 16px; background: #fff; padding: 6px; border-radius: 12px; border: 1px solid var(--sempadan); width: fit-content; max-width: 100%; }
+    .admin-tab button { border: 0; background: transparent; padding: 8px 14px; border-radius: 8px; font: inherit; font-weight: 600; color: var(--teks2); cursor: pointer; }
+    .admin-tab button.aktif { background: var(--biru); color: #fff; }
+    .sub { display: none; }
+    .sub.aktif { display: block; }
+    .log-masuk { max-width: 420px; margin: 40px auto; }
+    .pil { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; }
+
+    footer { text-align: center; color: var(--teks2); font-size: .88rem; padding: 24px; }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 1.5rem; }
+      .hero { padding: 24px 18px; }
+      .hero h1 { font-size: 1.6rem; }
+      .menu a { padding: 6px 10px; font-size: .88rem; }
+    }
   </style>
 </head>
 <body>
-  <header><h1 id="tajuk">Pendaftaran Sukan Rumah</h1></header>
+
+  <nav class="nav">
+    <div class="nav-dalam">
+      <div class="logo"><span class="ikon">&#9733;</span> <span id="nama-logo">Sukan Rumah</span></div>
+      <div class="menu">
+        <a href="#utama" data-view="utama">Utama</a>
+        <a href="#jadual" data-view="jadual">Jadual</a>
+        <a href="#pingat" data-view="pingat">Pingat</a>
+        <a href="#daftar" data-view="daftar">Daftar</a>
+        <a href="#admin" data-view="admin">Admin</a>
+      </div>
+    </div>
+  </nav>
+
   <main>
 
-    <!-- 1. Kod akses -->
-    <section class="kad">
-      <h2>1. Rumah sukan dan kod akses</h2>
-      <div class="baris">
-        <div>
-          <label class="tajuk" for="rumah">Rumah Sukan</label>
-          <select id="rumah"></select>
-        </div>
-        <div>
-          <label class="tajuk" for="kod">Kod akses rumah</label>
-          <input type="text" id="kod" placeholder="Masukkan kod akses" autocomplete="off" style="text-transform:uppercase" />
-        </div>
-        <div class="kecil">
-          <button type="button" id="buka" class="btn">Buka</button>
+    <!-- UTAMA -->
+    <section class="view" id="v-utama">
+      <div class="hero">
+        <h1 id="hero-tajuk">Sukan Rumah IPG Kampus Darulaman</h1>
+        <p>Daftar peserta, lihat jadual acara, dan ikuti kutipan pingat setiap rumah sukan.</p>
+        <div class="tindakan">
+          <a class="btn btn-kuning" href="#daftar">Daftar peserta</a>
+          <a class="btn btn-sekunder" href="#pingat">Lihat pingat</a>
         </div>
       </div>
-      <p class="kecil-teks">Kod akses diberikan kepada pengurus rumah sukan. Ia hanya membuka pendaftaran rumah anda.</p>
-      <div class="mesej" id="mesej" role="status"></div>
+      <div class="grid grid-4 statistik-wrap" id="statistik"></div>
+      <div class="seksyen">
+        <div class="seksyen-kepala"><h2>Kedudukan pingat</h2><a href="#pingat">Lihat semua</a></div>
+        <div class="kad" id="pingat-ringkas"><p class="teks-kecil">Memuatkan...</p></div>
+      </div>
+      <div class="seksyen">
+        <div class="seksyen-kepala"><h2>Acara</h2><a href="#jadual">Lihat jadual</a></div>
+        <div class="grid grid-acara" id="acara-ringkas"></div>
+      </div>
     </section>
 
-    <!-- 2. Pendaftaran pukal: semua acara dalam satu jadual -->
-    <section class="kad tidak-ada" id="bahagian-pukal">
-      <h2>2. Daftar semua peserta sekali gus</h2>
-      <p class="kecil-teks">Taip nama dalam jadual, pilih jantina, ambilan dan kelas, kemudian tanda acara. Anda juga boleh muat turun templat CSV, isi di Excel, dan muat naik semula.</p>
+    <!-- JADUAL -->
+    <section class="view" id="v-jadual">
+      <h1>Jadual acara</h1>
+      <p class="subtajuk">Senarai acara yang dipertandingkan.</p>
+      <div class="grid grid-acara" id="acara-penuh"></div>
+    </section>
 
-      <div class="baris" style="margin-top:12px">
-        <button type="button" class="btn lembut" id="muatTemplat">Muat turun templat CSV</button>
-        <input type="file" id="failCsv" accept=".csv,.txt,text/csv,text/plain" style="flex:1" />
-        <button type="button" class="btn lembut" id="muatNaikCsv">Isi jadual dari CSV</button>
-      </div>
-
-      <div class="baris" style="margin-top:12px">
-        <button type="button" class="btn lembut" id="tambahBaris">+ Tambah 10 baris</button>
-        <span class="ringkas" id="ringkas-baris"></span>
-      </div>
-
-      <div class="jadual-wrap">
-        <table class="pukal" id="jadual">
-          <thead id="kepala"></thead>
-          <tbody id="badan"></tbody>
+    <!-- PINGAT -->
+    <section class="view" id="v-pingat">
+      <h1>Kutipan pingat</h1>
+      <p class="subtajuk">Kedudukan rumah sukan mengikut emas, perak dan gangsa.</p>
+      <div class="wrap-jadual">
+        <table class="jadual" id="jadual-pingat">
+          <thead><tr>
+            <th>#</th><th>Rumah Sukan</th><th class="tengah">Emas</th><th class="tengah">Perak</th><th class="tengah">Gangsa</th><th class="tengah">Jumlah</th>
+          </tr></thead>
+          <tbody></tbody>
         </table>
       </div>
-
-      <button type="button" class="btn penuh" id="simpanSemua">Simpan semua</button>
-      <div class="mesej" id="mesej-pukal" role="status"></div>
     </section>
 
-    <!-- 3. Pendaftaran seorang demi seorang -->
-    <section class="kad tidak-ada" id="bahagian-individu">
-      <h2>3. Daftar seorang peserta</h2>
-      <form id="borang">
-        <label class="tajuk" for="nama">Nama peserta</label>
-        <input type="text" id="nama" placeholder="Taip nama penuh (huruf besar)" autocomplete="off" />
-        <div class="baris" style="margin-top:6px">
+    <!-- DAFTAR -->
+    <section class="view" id="v-daftar">
+      <h1>Pendaftaran rumah sukan</h1>
+      <p class="subtajuk">Ketua rumah masukkan kod akses rumah, kemudian daftar peserta sama ada satu persatu atau sekali gus.</p>
+
+      <div class="kad">
+        <div class="langkah"><span class="no">1</span><strong>Pilih rumah dan masukkan kod akses</strong></div>
+        <div class="baris">
           <div>
-            <label class="tajuk" for="jantina">Jantina</label>
-            <select id="jantina"><option value="">-- Pilih --</option><option value="L">Lelaki</option><option value="P">Perempuan</option></select>
+            <label class="tajuk" for="d-rumah">Rumah Sukan</label>
+            <select id="d-rumah"></select>
           </div>
           <div>
-            <label class="tajuk" for="ambilan">Ambilan</label>
-            <select id="ambilan"></select>
+            <label class="tajuk" for="d-kod">Kod akses</label>
+            <input type="text" id="d-kod" placeholder="Masukkan kod" autocomplete="off" style="text-transform:uppercase" />
           </div>
-          <div>
-            <label class="tajuk" for="kelas">Kelas</label>
-            <input type="text" id="kelas" placeholder="contoh: A1" autocomplete="off" />
-          </div>
+          <div class="kecil"><button type="button" class="btn btn-utama" id="d-buka">Buka</button></div>
         </div>
-        <label class="tajuk">Acara</label>
-        <div class="baris" id="senarai-acara" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px"></div>
-        <button class="btn penuh" id="hantar" type="submit">Hantar Pendaftaran</button>
-        <div class="mesej" id="mesej-individu" role="status"></div>
-      </form>
+        <p class="teks-kecil">Kod akses diberikan oleh pengurus sukan. Ia hanya membuka pendaftaran rumah anda.</p>
+        <div class="notis" id="d-notis"></div>
+      </div>
+
+      <div class="kad seksyen" id="d-pukal" style="display:none">
+        <div class="langkah"><span class="no">2</span><strong>Daftar semua peserta sekali gus</strong></div>
+        <p class="teks-kecil">Taip nama, pilih jantina, ambilan dan kelas, kemudian tanda acara. Anda juga boleh muat turun templat CSV, isi di Excel, dan muat naik semula.</p>
+        <div class="baris" style="margin-top:12px">
+          <button type="button" class="btn btn-sekunder" id="d-templat">Muat turun templat CSV</button>
+          <input type="file" id="d-fail" accept=".csv,.txt,text/csv,text/plain" style="flex:1" />
+          <button type="button" class="btn btn-sekunder" id="d-muatnaik">Isi jadual dari CSV</button>
+        </div>
+        <div class="baris" style="margin-top:12px">
+          <button type="button" class="btn btn-sekunder" id="d-tambah">+ Tambah 10 baris</button>
+          <span class="teks-kecil" id="d-ringkas"></span>
+        </div>
+        <div class="wrap-pukal"><table class="pukal" id="d-jadual"><thead id="d-kepala"></thead><tbody id="d-badan"></tbody></table></div>
+        <button type="button" class="btn btn-utama btn-penuh" id="d-simpan" style="margin-top:16px">Simpan semua</button>
+        <div class="notis" id="d-notis-pukal"></div>
+      </div>
+
+      <div class="kad seksyen" id="d-individu" style="display:none">
+        <div class="langkah"><span class="no">3</span><strong>Daftar seorang peserta</strong></div>
+        <form id="d-borang">
+          <label class="tajuk" for="d-nama">Nama peserta</label>
+          <input type="text" id="d-nama" placeholder="Taip nama penuh" autocomplete="off" />
+          <div class="baris" style="margin-top:4px">
+            <div><label class="tajuk" for="d-jantina">Jantina</label>
+              <select id="d-jantina"><option value="">-- Pilih --</option><option value="L">Lelaki</option><option value="P">Perempuan</option></select></div>
+            <div><label class="tajuk" for="d-ambilan">Ambilan</label><select id="d-ambilan"></select></div>
+            <div><label class="tajuk" for="d-kelas">Kelas</label><input type="text" id="d-kelas" placeholder="contoh: A1" autocomplete="off" /></div>
+          </div>
+          <label class="tajuk">Acara</label>
+          <div class="grid grid-acara" id="d-acara"></div>
+          <button class="btn btn-utama btn-penuh" id="d-hantar" type="submit" style="margin-top:16px">Hantar pendaftaran</button>
+          <div class="notis" id="d-notis-individu"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section class="view" id="v-admin">
+      <div id="admin-log" class="kad log-masuk">
+        <h1 style="font-size:1.4rem">Log masuk admin</h1>
+        <p class="subtajuk">Untuk pengurus sukan sahaja.</p>
+        <label class="tajuk" for="a-kunci">Kunci admin</label>
+        <input type="password" id="a-kunci" autocomplete="off" />
+        <button class="btn btn-utama btn-penuh" id="a-masuk" style="margin-top:16px">Masuk</button>
+        <div class="notis" id="a-notis"></div>
+      </div>
+
+      <div id="admin-panel" style="display:none">
+        <div class="baris" style="justify-content:space-between;margin-bottom:12px">
+          <h1 style="margin:0">Panel admin</h1>
+          <button class="btn btn-hantu btn-kecil" id="a-keluar">Log keluar</button>
+        </div>
+        <div class="admin-tab">
+          <button data-sub="ringkasan" class="aktif">Ringkasan</button>
+          <button data-sub="rumah">Rumah Sukan</button>
+          <button data-sub="peserta">Peserta</button>
+          <button data-sub="keputusan">Keputusan</button>
+        </div>
+
+        <div class="sub aktif" id="sub-ringkasan">
+          <div class="grid grid-4" id="a-statistik"></div>
+          <div class="seksyen kad"><h2>Kedudukan pingat</h2><div class="wrap-jadual"><table class="jadual" id="a-pingat"><thead><tr><th>Rumah</th><th class="tengah">Emas</th><th class="tengah">Perak</th><th class="tengah">Gangsa</th><th class="tengah">Jumlah</th></tr></thead><tbody></tbody></table></div></div>
+        </div>
+
+        <div class="sub" id="sub-rumah">
+          <div class="wrap-jadual"><table class="jadual" id="a-rumah"><thead><tr><th>Rumah Sukan</th><th class="tengah">L</th><th class="tengah">P</th><th class="tengah">Jumlah</th><th>Kod akses</th></tr></thead><tbody></tbody></table></div>
+          <p class="teks-kecil">Kod akses disimpan dalam tab RUMAH lajur C. Tukar kod di sana jika perlu.</p>
+        </div>
+
+        <div class="sub" id="sub-peserta">
+          <div class="baris" style="margin-bottom:12px">
+            <div><label class="tajuk" for="a-cari">Cari nama atau no peserta</label><input type="text" id="a-cari" placeholder="Taip..." /></div>
+            <div><label class="tajuk" for="a-tapis">Rumah</label><select id="a-tapis"><option value="">Semua rumah</option></select></div>
+          </div>
+          <div class="wrap-jadual"><table class="jadual" id="a-peserta"><thead><tr><th>No</th><th>Nama</th><th>Rumah</th><th>Jantina</th><th>Ambilan</th><th>Kelas</th><th class="tengah">Acara</th></tr></thead><tbody></tbody></table></div>
+        </div>
+
+        <div class="sub" id="sub-keputusan">
+          <div class="kad">
+            <h2>Tambah keputusan</h2>
+            <div class="baris">
+              <div><label class="tajuk" for="k-acara">Acara</label><select id="k-acara"></select></div>
+              <div><label class="tajuk" for="k-kelas">Kelas</label><select id="k-kelas"><option value="L">Lelaki</option><option value="P">Perempuan</option></select></div>
+              <div><label class="tajuk" for="k-tempat">Tempat</label><select id="k-tempat"><option value="1">1 (Emas)</option><option value="2">2 (Perak)</option><option value="3">3 (Gangsa)</option></select></div>
+            </div>
+            <div class="baris">
+              <div><label class="tajuk" for="k-nama">Nama peserta</label><input type="text" id="k-nama" autocomplete="off" /></div>
+              <div><label class="tajuk" for="k-rumah">Rumah</label><select id="k-rumah"></select></div>
+              <div><label class="tajuk" for="k-masa">Masa / catatan</label><input type="text" id="k-masa" placeholder="contoh: 10.52s" autocomplete="off" /></div>
+            </div>
+            <button class="btn btn-utama" id="k-hantar" style="margin-top:16px">Simpan keputusan</button>
+            <div class="notis" id="k-notis"></div>
+          </div>
+          <div class="seksyen wrap-jadual"><table class="jadual" id="a-keputusan"><thead><tr><th>Acara</th><th>Kelas</th><th class="tengah">Tempat</th><th>Nama</th><th>Rumah</th><th>Masa</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
     </section>
 
   </main>
+
+  <footer>Sukan Rumah IPG Kampus Darulaman &middot; dibina dengan HTML, CSS dan JavaScript</footer>
 
   <script>
     // URL Web App Apps Script (berakhir dengan /exec)
     const API_URL = "https://script.google.com/macros/s/AKfycbyLs8B3LVulFA4Cjfdr1p2xvlCrpz74IPioPWKwF7NNUvJ9EKR3Dxf6OX9FT4__3LKT/exec";
 
     const $ = (id) => document.getElementById(id);
-    const rumahSel = $("rumah"), kodInp = $("kod");
-    let acaraList = [], ambilanList = [], kodSemasa = "", rumahSemasa = "";
+    const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const sahkanNotis = (el, teks, ok) => { el.textContent = teks; el.className = "notis " + (ok ? "ok" : "ralat"); };
+
+    let cfg = null;                 // data awam
+    let ambilanList = [];
+    let kodSemasa = "", rumahSemasa = "";
     let barisId = 0;
+    let kunciAdmin = sessionStorage.getItem("kunciAdmin") || "";
 
-    function esc(s) {
-      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    // ---------- Navigasi ----------
+    const VIEWS = ["utama", "jadual", "pingat", "daftar", "admin"];
+    function tunjuk() {
+      const h = (location.hash || "#utama").slice(1);
+      const v = VIEWS.indexOf(h) !== -1 ? h : "utama";
+      VIEWS.forEach((x) => $("v-" + x).classList.toggle("aktif", x === v));
+      document.querySelectorAll(".menu a").forEach((a) => a.classList.toggle("aktif", a.dataset.view === v));
+      if (v === "admin" && kunciAdmin) muatAdmin();
+      window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
     }
-    function papar(id, teks, ok) {
-      const el = $(id);
-      el.textContent = teks;
-      el.className = "mesej " + (ok ? "ok" : "ralat");
+    window.addEventListener("hashchange", tunjuk);
+
+    // ---------- Data awam ----------
+    function muatAwam() {
+      return fetch(API_URL + "?action=awam").then((r) => r.json()).then((res) => {
+        if (!res.ok) throw new Error(res.mesej || "Gagal memuatkan data.");
+        cfg = res;
+        $("nama-logo").textContent = "Sukan Rumah";
+        $("hero-tajuk").textContent = res.kejohanan;
+        ambilanList = ["PSIMP", "PDPP", "PPSIMP"];
+        paparUtama(); paparPingat(); paparJadual(); isiDaftar(); isiAdminPilihan();
+      });
     }
 
-    // ---------- Jadual pukal ----------
-    function kepala() {
-      $("kepala").innerHTML = `<tr>
-        <th>Nama peserta</th><th>Jantina</th><th>Ambilan</th><th>Kelas</th>
-        ${acaraList.map((a) => `<th class="acara" title="${esc(a)}">${esc(a)}</th>`).join("")}
-      </tr>`;
+    function paparUtama() {
+      const jumlah = cfg.rumah.reduce((a, r) => a + r.jumlah, 0);
+      const L = cfg.rumah.reduce((a, r) => a + r.L, 0);
+      const P = cfg.rumah.reduce((a, r) => a + r.P, 0);
+      $("statistik").innerHTML = [
+        ["Rumah sukan", cfg.rumah.length], ["Peserta didaftar", jumlah], ["Lelaki", L], ["Perempuan", P], ["Acara", cfg.acara.length],
+      ].map(([l, n]) => `<div class="kad statistik"><span class="nilai">${n}</span><span class="label">${l}</span></div>`).join("");
+      $("acara-ringkas").innerHTML = cfg.acara.slice(0, 6).map((a) =>
+        `<div class="kad acara-kad"><span class="titik"></span>${esc(a)}</div>`).join("");
     }
 
-    function tambahBarisKosong() {
+    function paparPingat() {
+      const baris = cfg.pingat.slice().sort((a, b) => b.emas - a.emas || b.perak - a.perak || b.gangsa - a.gangsa);
+      const isi = baris.map((p, i) => `<tr>
+        <td>${i + 1}</td><td><strong>${esc(p.rumah)}</strong></td>
+        <td class="tengah pingat-emas">${p.emas || 0}</td><td class="tengah">${p.perak || 0}</td><td class="tengah">${p.gangsa || 0}</td>
+        <td class="tengah"><strong>${p.jumlah || 0}</strong></td></tr>`).join("");
+      $("jadual-pingat").querySelector("tbody").innerHTML = isi || `<tr><td colspan="6">Belum ada keputusan.</td></tr>`;
+      const atas = baris.slice(0, 3);
+      $("pingat-ringkas").innerHTML = atas.length ? `<table class="jadual"><tbody>${atas.map((p, i) =>
+        `<tr><td style="width:40px">${i + 1}</td><td><strong>${esc(p.rumah)}</strong></td><td class="tengah">🥇 ${p.emas || 0} &nbsp; 🥈 ${p.perak || 0} &nbsp; 🥉 ${p.gangsa || 0}</td></tr>`).join("")}</tbody></table>`
+        : `<p class="teks-kecil">Belum ada keputusan.</p>`;
+    }
+
+    function paparJadual() {
+      $("acara-penuh").innerHTML = cfg.acara.map((a) => `<div class="kad acara-kad"><span class="titik"></span>${esc(a)}</div>`).join("");
+    }
+
+    // ---------- Pendaftaran ----------
+    function isiDaftar() {
+      $("d-rumah").innerHTML = '<option value="">-- Pilih rumah sukan --</option>' + cfg.rumah.map((r) => `<option value="${esc(r.rumah)}">${esc(r.rumah)}</option>`).join("");
+      $("d-ambilan").innerHTML = '<option value="">-- Pilih --</option>' + ambilanList.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
+      $("d-acara").innerHTML = cfg.acara.map((a) => `<label class="pil"><input type="checkbox" value="${esc(a)}" /> ${esc(a)}</label>`).join("");
+      $("d-kepala").innerHTML = `<tr><th>Nama peserta</th><th>Jantina</th><th>Ambilan</th><th>Kelas</th>${cfg.acara.map((a) => `<th class="acara" title="${esc(a)}">${esc(a)}</th>`).join("")}</tr>`;
+    }
+
+    function tambahBaris() {
       const id = ++barisId;
       const tr = document.createElement("tr");
       tr.dataset.id = id;
@@ -157,202 +400,231 @@
         <td><select class="f-jantina"><option value="">-</option><option value="L">L</option><option value="P">P</option></select></td>
         <td><select class="f-ambilan"><option value="">-</option>${ambilanList.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("")}</select></td>
         <td><input type="text" class="kecil-input f-kelas" placeholder="A1" autocomplete="off" /></td>
-        ${acaraList.map((a) => `<td class="acara"><input type="checkbox" class="f-acara" value="${esc(a)}" /></td>`).join("")}`;
-      $("badan").appendChild(tr);
-      return tr;
+        ${cfg.acara.map((a) => `<td class="acara"><input type="checkbox" class="f-acara" value="${esc(a)}" /></td>`).join("")}`;
+      $("d-badan").appendChild(tr);
     }
-
-    function kiraRingkas() {
-      const n = Array.from($("badan").querySelectorAll(".f-nama")).filter((i) => i.value.trim() !== "").length;
-      $("ringkas-baris").textContent = `${n} nama diisi daripada ${$("badan").children.length} baris.`;
+    function kiraBaris() {
+      const n = Array.from($("d-badan").querySelectorAll(".f-nama")).filter((i) => i.value.trim()).length;
+      $("d-ringkas").textContent = `${n} nama diisi daripada ${$("d-badan").children.length} baris.`;
     }
-
-    function bacaJadual() {
-      return Array.from($("badan").querySelectorAll("tr")).map((tr) => ({
-        _id: tr.dataset.id,
-        rumah: rumahSemasa,
+    function bacaBaris() {
+      return Array.from($("d-badan").querySelectorAll("tr")).map((tr) => ({
+        id: tr.dataset.id,
         nama: tr.querySelector(".f-nama").value.trim(),
         jantina: tr.querySelector(".f-jantina").value,
         ambilan: tr.querySelector(".f-ambilan").value,
         kelas: tr.querySelector(".f-kelas").value.trim(),
         acara: Array.from(tr.querySelectorAll(".f-acara:checked")).map((c) => c.value),
-      })).filter((b) => b.nama !== "" || b.acara.length > 0 || b.jantina !== "");
+      })).filter((b) => b.nama || b.acara.length);
     }
 
-    // CSV: Rumah,Nama,Jantina,Ambilan,Kelas,Acara (acara dipisah ;)
     function urai(teks) {
-      const baris = teks.replace(/\r/g, "").split("\n").filter((l) => l.trim() !== "");
-      if (baris.length === 0) return [];
+      const baris = teks.replace(/\r/g, "").split("\n").filter((l) => l.trim());
+      if (!baris.length) return [];
       const pemisah = baris[0].indexOf("\t") !== -1 ? "\t" : ",";
-      const pecah = (l) => {
-        const out = []; let cur = "", dalam = false;
-        for (let i = 0; i < l.length; i++) {
-          const c = l[i];
-          if (c === '"') { dalam = !dalam; continue; }
-          if (c === pemisah && !dalam) { out.push(cur); cur = ""; continue; }
-          cur += c;
-        }
-        out.push(cur);
-        return out.map((x) => x.trim());
-      };
+      const pecah = (l) => { const out = []; let cur = "", d = false;
+        for (const c of l) { if (c === '"') { d = !d; continue; } if (c === pemisah && !d) { out.push(cur); cur = ""; } else cur += c; }
+        out.push(cur); return out.map((x) => x.trim()); };
       let rows = baris.map(pecah);
       if (rows[0][0] && rows[0][0].toLowerCase() === "rumah") rows.shift();
-      return rows.map((r) => ({
-        nama: (r[1] || "").toUpperCase(),
-        jantina: (r[2] || "").toUpperCase(),
-        ambilan: r[3] || "",
-        kelas: r[4] || "",
-        acara: (r[5] || "").split(";").map((a) => a.trim()).filter(Boolean),
-      }));
+      return rows.map((r) => ({ nama: (r[1] || "").toUpperCase(), jantina: (r[2] || "").toUpperCase(), ambilan: r[3] || "", kelas: r[4] || "",
+        acara: (r[5] || "").split(";").map((a) => a.trim()).filter(Boolean) }));
     }
 
-    $("muatTemplat").addEventListener("click", () => {
-      const isi = "Rumah,Nama,Jantina,Ambilan,Kelas,Acara\r\n" +
-        `${rumahSemasa},CONTOH NAMA BIN ABU,L,PSIMP,A1,100 m;LOMPAT JAUH\r\n`;
-      const blob = new Blob(["\ufeff" + isi], { type: "text/csv;charset=utf-8" });
+    function bukaRumah() {
+      const rumah = $("d-rumah").value, kod = $("d-kod").value.trim().toUpperCase();
+      const notis = $("d-notis");
+      if (!rumah) return sahkanNotis(notis, "Pilih rumah sukan dahulu.", false);
+      if (!kod) return sahkanNotis(notis, "Masukkan kod akses rumah.", false);
+      fetch(API_URL + "?action=senarai&rumah=" + encodeURIComponent(rumah) + "&kod=" + encodeURIComponent(kod))
+        .then((r) => r.json()).then((res) => {
+          if (!res.ok) throw new Error(res.mesej || "Kod akses tidak sah.");
+          kodSemasa = kod; rumahSemasa = rumah;
+          $("d-pukal").style.display = ""; $("d-individu").style.display = "";
+          if (!$("d-badan").children.length) for (let i = 0; i < 10; i++) tambahBaris();
+          kiraBaris();
+          sahkanNotis(notis, `Kod diterima. Pendaftaran untuk ${rumah} dibuka di bawah.`, true);
+        })
+        .catch((err) => { kodSemasa = ""; rumahSemasa = ""; $("d-pukal").style.display = "none"; $("d-individu").style.display = "none"; sahkanNotis(notis, "Ralat: " + err.message, false); });
+    }
+
+    $("d-buka").addEventListener("click", bukaRumah);
+    $("d-kod").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); bukaRumah(); } });
+    $("d-tambah").addEventListener("click", () => { for (let i = 0; i < 10; i++) tambahBaris(); kiraBaris(); });
+    $("d-badan").addEventListener("input", kiraBaris);
+
+    $("d-templat").addEventListener("click", () => {
+      const isi = "Rumah,Nama,Jantina,Ambilan,Kelas,Acara\r\n" + `${rumahSemasa},CONTOH NAMA BIN ABU,L,PSIMP,A1,100 m;LOMPAT JAUH\r\n`;
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `templat-${rumahSemasa.toLowerCase()}.csv`;
-      a.click();
+      a.href = URL.createObjectURL(new Blob(["\ufeff" + isi], { type: "text/csv;charset=utf-8" }));
+      a.download = `templat-${rumahSemasa.toLowerCase()}.csv`; a.click();
     });
 
-    $("muatNaikCsv").addEventListener("click", () => {
-      const fail = $("failCsv").files[0];
-      if (!fail) return papar("mesej-pukal", "Pilih fail CSV dahulu.", false);
-      fail.text().then((teks) => {
+    $("d-muatnaik").addEventListener("click", () => {
+      const f = $("d-fail").files[0];
+      if (!f) return sahkanNotis($("d-notis-pukal"), "Pilih fail CSV dahulu.", false);
+      f.text().then((teks) => {
         const senarai = urai(teks);
-        if (senarai.length === 0) return papar("mesej-pukal", "Fail kosong.", false);
+        if (!senarai.length) return sahkanNotis($("d-notis-pukal"), "Fail kosong.", false);
         senarai.forEach((b) => {
-          const tr = tambahBarisKosong();
+          tambahBaris();
+          const tr = $("d-badan").lastElementChild;
           tr.querySelector(".f-nama").value = b.nama;
           tr.querySelector(".f-jantina").value = b.jantina;
           tr.querySelector(".f-ambilan").value = b.ambilan;
           tr.querySelector(".f-kelas").value = b.kelas;
           tr.querySelectorAll(".f-acara").forEach((c) => { c.checked = b.acara.indexOf(c.value) !== -1; });
         });
-        papar("mesej-pukal", `${senarai.length} baris dimuat masuk. Semak, kemudian tekan Simpan semua.`, true);
-        kiraRingkas();
+        sahkanNotis($("d-notis-pukal"), `${senarai.length} baris dimuat masuk. Semak, kemudian tekan Simpan semua.`, true);
+        kiraBaris();
       });
     });
 
-    $("tambahBaris").addEventListener("click", () => {
-      for (let i = 0; i < 10; i++) tambahBarisKosong();
-      kiraRingkas();
-    });
-
-    $("badan").addEventListener("input", kiraRingkas);
-
-    $("simpanSemua").addEventListener("click", () => {
-      const baris = bacaJadual().filter((b) => b.nama !== "");
-      if (baris.length === 0) return papar("mesej-pukal", "Tiada nama untuk disimpan.", false);
-      const semak = baris.find((b) => !b.jantina || !b.ambilan || !b.kelas || b.acara.length === 0);
-      if (semak) return papar("mesej-pukal", `Lengkapkan maklumat untuk ${semak.nama}: jantina, ambilan, kelas dan sekurang-kurangnya satu acara.`, false);
-
-      const btn = $("simpanSemua");
-      btn.disabled = true; btn.textContent = "Menyimpan...";
-      fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          action: "pukalRumah",
-          rumah: rumahSemasa,
-          kod: kodSemasa,
-          baris: baris.map((b) => ({ rumah: b.rumah, nama: b.nama, jantina: b.jantina, ambilan: b.ambilan, kelas: b.kelas, acara: b.acara })),
-        }),
-      })
-        .then((r) => r.json())
-        .then((res) => {
-          if (!res.ok) return papar("mesej-pukal", res.mesej || "Ralat.", false);
-          // Buang baris yang berjaya; kekalkan baris yang gagal untuk dibetulkan
-          const gagalNo = new Set(res.gagal.map((g) => g.baris));
-          const senaraiGagal = res.gagal.map((g) => `Baris ${g.baris} (${g.nama || "kosong"}): ${g.sebab}`);
+    $("d-simpan").addEventListener("click", () => {
+      const notis = $("d-notis-pukal");
+      const baris = bacaBaris().filter((b) => b.nama);
+      if (!baris.length) return sahkanNotis(notis, "Tiada nama untuk disimpan.", false);
+      const salah = baris.find((b) => !b.jantina || !b.ambilan || !b.kelas || !b.acara.length);
+      if (salah) return sahkanNotis(notis, `Lengkapkan maklumat untuk ${salah.nama}: jantina, ambilan, kelas dan sekurang-kurangnya satu acara.`, false);
+      const btn = $("d-simpan"); btn.disabled = true; btn.textContent = "Menyimpan...";
+      fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "pukalRumah", rumah: rumahSemasa, kod: kodSemasa,
+          baris: baris.map((b) => ({ rumah: rumahSemasa, nama: b.nama, jantina: b.jantina, ambilan: b.ambilan, kelas: b.kelas, acara: b.acara })) }) })
+        .then((r) => r.json()).then((res) => {
+          if (!res.ok) return sahkanNotis(notis, res.mesej || "Ralat.", false);
+          const gagal = new Map(res.gagal.map((g) => [g.baris, g]));
           baris.forEach((b, i) => {
-            if (!gagalNo.has(i + 1)) {
-              const tr = $("badan").querySelector(`tr[data-id="${b._id}"]`);
-              if (tr) tr.remove();
-            } else {
-              const tr = $("badan").querySelector(`tr[data-id="${b._id}"]`);
-              if (tr) tr.querySelector(".f-nama").closest("td").classList.add("gagal");
-            }
+            const tr = $("d-badan").querySelector(`tr[data-id="${b.id}"]`);
+            if (!tr) return;
+            if (gagal.has(i + 1)) tr.querySelector(".f-nama").closest("td").classList.add("gagal");
+            else tr.remove();
           });
           let teks = `Berjaya: ${res.berjaya} peserta.`;
-          if (senaraiGagal.length) teks += `\nGagal: ${senaraiGagal.length} baris.\n` + senaraiGagal.join("\n");
-          papar("mesej-pukal", teks, res.berjaya > 0 && senaraiGagal.length === 0);
-          kiraRingkas();
+          if (res.gagal.length) teks += `\nGagal: ${res.gagal.length} baris.\n` + res.gagal.map((g) => `Baris ${g.baris} (${g.nama || "kosong"}): ${g.sebab}`).join("\n");
+          sahkanNotis(notis, teks, res.berjaya > 0 && !res.gagal.length);
+          kiraBaris();
         })
-        .catch((err) => papar("mesej-pukal", "Ralat: " + err.message, false))
+        .catch((err) => sahkanNotis(notis, "Ralat: " + err.message, false))
         .finally(() => { btn.disabled = false; btn.textContent = "Simpan semua"; });
     });
 
-    // ---------- Pendaftaran individu ----------
-    $("borang").addEventListener("submit", (e) => {
+    $("d-borang").addEventListener("submit", (e) => {
       e.preventDefault();
-      const acara = Array.from(document.querySelectorAll("#senarai-acara input:checked")).map((c) => c.value);
-      if (acara.length === 0) return papar("mesej-individu", "Pilih sekurang-kurangnya satu acara.", false);
-      const btn = $("hantar"); btn.disabled = true; btn.textContent = "Menyimpan...";
-      fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          action: "daftar", rumah: rumahSemasa, kod: kodSemasa,
-          nama: $("nama").value.trim(), jantina: $("jantina").value,
-          ambilan: $("ambilan").value, kelas: $("kelas").value.trim(), acara: acara,
-        }),
-      })
-        .then((r) => r.json())
-        .then((res) => {
-          if (!res.ok) return papar("mesej-individu", res.mesej, false);
-          papar("mesej-individu", "Pendaftaran berjaya. Nombor peserta: " + res.noPeserta, true);
-          $("nama").value = ""; $("jantina").value = ""; $("ambilan").value = ""; $("kelas").value = "";
-          document.querySelectorAll("#senarai-acara input").forEach((c) => (c.checked = false));
+      const notis = $("d-notis-individu");
+      const acara = Array.from($("d-acara").querySelectorAll("input:checked")).map((c) => c.value);
+      if (!acara.length) return sahkanNotis(notis, "Pilih sekurang-kurangnya satu acara.", false);
+      const btn = $("d-hantar"); btn.disabled = true; btn.textContent = "Menyimpan...";
+      fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "daftar", rumah: rumahSemasa, kod: kodSemasa, nama: $("d-nama").value.trim(),
+          jantina: $("d-jantina").value, ambilan: $("d-ambilan").value, kelas: $("d-kelas").value.trim(), acara }) })
+        .then((r) => r.json()).then((res) => {
+          if (!res.ok) return sahkanNotis(notis, res.mesej, false);
+          sahkanNotis(notis, "Pendaftaran berjaya. Nombor peserta: " + res.noPeserta, true);
+          $("d-nama").value = ""; $("d-jantina").value = ""; $("d-ambilan").value = ""; $("d-kelas").value = "";
+          $("d-acara").querySelectorAll("input").forEach((c) => (c.checked = false));
         })
-        .catch((err) => papar("mesej-individu", "Ralat: " + err.message, false))
-        .finally(() => { btn.disabled = false; btn.textContent = "Hantar Pendaftaran"; });
+        .catch((err) => sahkanNotis(notis, "Ralat: " + err.message, false))
+        .finally(() => { btn.disabled = false; btn.textContent = "Hantar pendaftaran"; });
     });
 
-    // ---------- Muat config dan buka rumah ----------
-    fetch(API_URL + "?action=config")
-      .then((r) => r.json())
-      .then((res) => {
-        if (!res.ok) throw new Error(res.mesej || "Gagal memuatkan data.");
-        $("tajuk").textContent = res.kejohanan;
-        rumahSel.innerHTML = '<option value="">-- Pilih rumah sukan --</option>' +
-          res.rumahSukan.map((r) => `<option value="${esc(r)}">${esc(r)}</option>`).join("");
-        acaraList = res.acara;
-        ambilanList = res.ambilan;
-        $("ambilan").innerHTML = '<option value="">-- Pilih --</option>' +
-          ambilanList.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
-        $("senarai-acara").innerHTML = acaraList.map((a, i) =>
-          `<label style="font-weight:400;display:flex;gap:6px;align-items:center"><input type="checkbox" value="${esc(a)}" id="acara${i}" /> ${esc(a)}</label>`).join("");
-        kepala();
-      })
-      .catch((err) => papar("mesej", "Ralat memuatkan data: " + err.message, false));
+    // ---------- Admin ----------
+    function isiAdminPilihan() {
+      $("k-acara").innerHTML = cfg.acara.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
+    }
 
-    $("buka").addEventListener("click", () => {
-      const rumah = rumahSel.value;
-      const kod = kodInp.value.trim().toUpperCase();
-      if (!rumah) return papar("mesej", "Pilih rumah sukan dahulu.", false);
-      if (!kod) return papar("mesej", "Masukkan kod akses rumah.", false);
-      // Sahkan kod dengan memuat senarai rumah (read sahaja)
-      fetch(API_URL + "?action=senarai&rumah=" + encodeURIComponent(rumah) + "&kod=" + encodeURIComponent(kod))
-        .then((r) => r.json())
-        .then((res) => {
-          if (!res.ok) throw new Error(res.mesej || "Kod akses tidak sah.");
-          kodSemasa = kod;
-          rumahSemasa = rumah;
-          $("bahagian-pukal").classList.add("aktif");
-          $("bahagian-individu").classList.add("aktif");
-          if ($("badan").children.length === 0) { for (let i = 0; i < 10; i++) tambahBarisKosong(); }
-          kiraRingkas();
-          papar("mesej", `Kod diterima. Pendaftaran untuk ${rumah} dibuka di bawah.`, true);
-        })
-        .catch((err) => {
-          kodSemasa = ""; rumahSemasa = "";
-          $("bahagian-pukal").classList.remove("aktif");
-          $("bahagian-individu").classList.remove("aktif");
-          papar("mesej", "Ralat: " + err.message, false);
-        });
+    function postAdmin(body) {
+      return fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(Object.assign({ kunci: kunciAdmin }, body)) }).then((r) => r.json());
+    }
+
+    let dataAdmin = null;
+    function muatAdmin() {
+      postAdmin({ action: "adminData" }).then((res) => {
+        if (!res.ok) { kunciAdmin = ""; sessionStorage.removeItem("kunciAdmin"); return sahkanNotis($("a-notis"), res.mesej || "Kunci tidak sah.", false); }
+        dataAdmin = res;
+        $("admin-log").style.display = "none";
+        $("admin-panel").style.display = "";
+        paparAdmin();
+      }).catch((err) => sahkanNotis($("a-notis"), "Ralat: " + err.message, false));
+    }
+
+    function paparAdmin() {
+      const d = dataAdmin;
+      const L = d.peserta.filter((p) => p.jantina === "L").length, P = d.peserta.filter((p) => p.jantina === "P").length;
+      $("a-statistik").innerHTML = [["Peserta", d.peserta.length], ["Lelaki", L], ["Perempuan", P], ["Keputusan", d.keputusan.length]]
+        .map(([l, n]) => `<div class="kad statistik"><span class="nilai">${n}</span><span class="label">${l}</span></div>`).join("");
+
+      const pingat = d.pingat.slice().sort((a, b) => b.emas - a.emas || b.perak - a.perak || b.gangsa - a.gangsa);
+      $("a-pingat").querySelector("tbody").innerHTML = pingat.map((p) => `<tr><td><strong>${esc(p.rumah)}</strong></td>
+        <td class="tengah">${p.emas || 0}</td><td class="tengah">${p.perak || 0}</td><td class="tengah">${p.gangsa || 0}</td><td class="tengah"><strong>${p.jumlah || 0}</strong></td></tr>`).join("");
+
+      $("a-rumah").querySelector("tbody").innerHTML = d.rumah.map((r) => `<tr><td><strong>${esc(r.rumah)}</strong></td>
+        <td class="tengah">${r.L}</td><td class="tengah">${r.P}</td><td class="tengah">${r.jumlah}</td>
+        <td><code>${esc(r.kod)}</code></td></tr>`).join("");
+
+      const tapis = $("a-tapis");
+      if (tapis.options.length === 1) tapis.insertAdjacentHTML("beforeend", d.rumah.map((r) => `<option value="${esc(r.rumah)}">${esc(r.rumah)}</option>`).join(""));
+      $("k-rumah").innerHTML = d.rumah.map((r) => `<option value="${esc(r.rumah)}">${esc(r.rumah)}</option>`).join("");
+      if (!$("k-acara").options.length) isiAdminPilihan();
+      paparPeserta();
+
+      $("a-keputusan").querySelector("tbody").innerHTML = d.keputusan.map((k) => `<tr><td>${esc(k.acara)}</td><td>${esc(k.kelas)}</td>
+        <td class="tengah">${esc(k.tempat)}</td><td>${esc(k.nama)}</td><td>${esc(k.rumah)}</td><td>${esc(k.masa)}</td></tr>`).join("")
+        || `<tr><td colspan="6">Belum ada keputusan.</td></tr>`;
+    }
+
+    function paparPeserta() {
+      const q = $("a-cari").value.trim().toUpperCase(), r = $("a-tapis").value;
+      const senarai = dataAdmin.peserta.filter((p) => (!r || p.rumah === r) && (!q || p.nama.indexOf(q) !== -1 || p.no.indexOf(q) !== -1));
+      $("a-peserta").querySelector("tbody").innerHTML = senarai.map((p) => `<tr><td>${esc(p.no)}</td><td>${esc(p.nama)}</td>
+        <td>${esc(p.rumah)}</td><td>${esc(p.jantina)}</td><td>${esc(p.ambilan)}</td><td>${esc(p.kelas)}</td><td class="tengah">${esc(p.jumlah)}</td></tr>`).join("")
+        || `<tr><td colspan="7">Tiada padanan.</td></tr>`;
+    }
+    $("a-cari").addEventListener("input", paparPeserta);
+    $("a-tapis").addEventListener("change", paparPeserta);
+
+    document.querySelectorAll(".admin-tab button").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".admin-tab button").forEach((x) => x.classList.toggle("aktif", x === b));
+      document.querySelectorAll(".sub").forEach((s) => s.classList.toggle("aktif", s.id === "sub-" + b.dataset.sub));
+    }));
+
+    $("a-masuk").addEventListener("click", () => {
+      const kunci = $("a-kunci").value.trim();
+      if (!kunci) return sahkanNotis($("a-notis"), "Masukkan kunci admin.", false);
+      kunciAdmin = kunci;
+      postAdmin({ action: "adminLogin" }).then((res) => {
+        if (!res.ok) { kunciAdmin = ""; return sahkanNotis($("a-notis"), "Kunci admin tidak sah.", false); }
+        sessionStorage.setItem("kunciAdmin", kunci);
+        $("a-kunci").value = "";
+        muatAdmin();
+      }).catch((err) => sahkanNotis($("a-notis"), "Ralat: " + err.message, false));
     });
+    $("a-kunci").addEventListener("keydown", (e) => { if (e.key === "Enter") $("a-masuk").click(); });
+
+    $("a-keluar").addEventListener("click", () => {
+      kunciAdmin = ""; sessionStorage.removeItem("kunciAdmin"); dataAdmin = null;
+      $("admin-panel").style.display = "none"; $("admin-log").style.display = "";
+    });
+
+    $("k-hantar").addEventListener("click", () => {
+      const notis = $("k-notis");
+      const body = { action: "adminKeputusan", acara: $("k-acara").value, kelas: $("k-kelas").value,
+        tempat: $("k-tempat").value, rumah: $("k-rumah").value, nama: $("k-nama").value.trim(), masa: $("k-masa").value.trim() };
+      if (!body.nama) return sahkanNotis(notis, "Masukkan nama peserta.", false);
+      const btn = $("k-hantar"); btn.disabled = true;
+      postAdmin(body).then((res) => {
+        if (!res.ok) return sahkanNotis(notis, res.mesej, false);
+        sahkanNotis(notis, "Keputusan disimpan.", true);
+        $("k-nama").value = ""; $("k-masa").value = "";
+        muatAdmin();
+      }).catch((err) => sahkanNotis(notis, "Ralat: " + err.message, false))
+        .finally(() => { btn.disabled = false; });
+    });
+
+    // ---------- Mula ----------
+    muatAwam().then(() => { tunjuk(); if (kunciAdmin && location.hash === "#admin") muatAdmin(); })
+      .catch((err) => { sahkanNotis($("d-notis"), "Ralat memuatkan data: " + err.message, false); tunjuk(); });
+    tunjuk();
   </script>
 </body>
 </html>
