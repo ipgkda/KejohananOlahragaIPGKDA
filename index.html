@@ -8,6 +8,7 @@
     :root {
       --biru: #0B5CAD; --biru-gelap: #083F78; --biru-muda: #E8F1FB;
       --hijau: #1F9D55; --kuning: #F5B700; --merah: #DC2626;
+      --emas: #D4A017; --perak: #8A97A8; --gangsa: #B06A3B;
       --latar: #F4F7FB; --kad: #FFFFFF; --sempadan: #E2E8F0;
       --teks: #0F172A; --teks2: #64748B;
       --bayang: 0 1px 2px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.06);
@@ -19,86 +20,133 @@
 
     /* Navigasi */
     .nav { position: sticky; top: 0; z-index: 20; background: #fff; box-shadow: var(--bayang); }
-    .nav-dalam { max-width: 1120px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .logo { font-weight: 700; color: var(--biru-gelap); margin-right: auto; display: flex; align-items: center; gap: 8px; }
-    .logo span.ikon { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, var(--biru), var(--hijau)); display: inline-grid; place-items: center; color: #fff; font-size: 16px; }
+    .nav-dalam { max-width: 1160px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .logo { font-weight: 800; color: var(--biru-gelap); margin-right: auto; display: flex; align-items: center; gap: 10px; }
+    .logo .ikon { width: 34px; height: 34px; border-radius: 11px; background: linear-gradient(135deg, var(--biru), var(--hijau)); display: inline-grid; place-items: center; color: #fff; font-size: 17px; }
     .menu { display: flex; gap: 4px; flex-wrap: wrap; }
-    .menu a { padding: 8px 14px; border-radius: 999px; color: var(--teks2); font-weight: 600; font-size: .95rem; transition: all .15s; }
+    .menu a { padding: 8px 13px; border-radius: 999px; color: var(--teks2); font-weight: 600; font-size: .93rem; transition: all .15s; }
     .menu a:hover { color: var(--biru); background: var(--biru-muda); }
-    .menu a.aktif { color: #fff; background: var(--biru); }
+    .menu a.aktif { color: #fff; background: var(--biru); box-shadow: 0 4px 12px rgba(11,92,173,.3); }
 
-    main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 56px; }
-    .view { display: none; animation: naik .18s ease-out; }
-    .view.aktif { display: block; }
-    @keyframes naik { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-    @media (prefers-reduced-motion: reduce) { .view { animation: none; } }
+    main { max-width: 1160px; margin: 0 auto; padding: 24px 16px 56px; }
+    .view { display: none; }
+    .view.aktif { display: block; animation: naik .22s ease-out; }
+    @keyframes naik { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @keyframes bar { from { width: 0; } }
+    @media (prefers-reduced-motion: reduce) { .view.aktif, .bar-isi { animation: none !important; } }
 
-    h1 { font-size: 1.9rem; margin: 0 0 6px; letter-spacing: -.01em; }
-    h2 { font-size: 1.25rem; margin: 0 0 12px; }
+    h1 { font-size: 1.85rem; margin: 0 0 6px; letter-spacing: -.01em; }
+    h2 { font-size: 1.2rem; margin: 0 0 12px; }
     .subtajuk { color: var(--teks2); margin: 0 0 20px; }
+    .kepala-seksyen { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; }
+    .seksyen { margin-top: 28px; }
 
     /* Hero */
-    .hero { background: linear-gradient(135deg, var(--biru) 0%, var(--biru-gelap) 60%, #0E7C4A 140%); color: #fff; border-radius: 20px; padding: 36px 28px; position: relative; overflow: hidden; }
-    .hero::after { content: ""; position: absolute; right: -60px; top: -60px; width: 240px; height: 240px; border-radius: 50%; background: rgba(255,255,255,.08); }
-    .hero h1 { color: #fff; font-size: 2.1rem; }
-    .hero p { color: #DCE9F7; margin: 0 0 20px; max-width: 620px; }
-    .hero .tindakan { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero { background: linear-gradient(135deg, var(--biru) 0%, var(--biru-gelap) 65%, #0E7C4A 150%); color: #fff; border-radius: 22px; padding: 40px 30px; position: relative; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; right: -80px; top: -80px; width: 300px; height: 300px; border-radius: 50%; background: rgba(255,255,255,.08); }
+    .hero::after { content: ""; position: absolute; right: 120px; bottom: -120px; width: 220px; height: 220px; border-radius: 50%; background: rgba(245,183,0,.15); }
+    .hero h1 { color: #fff; font-size: 2.2rem; position: relative; z-index: 1; max-width: 700px; }
+    .hero p { color: #DCE9F7; margin: 0 0 22px; max-width: 620px; position: relative; z-index: 1; }
+    .hero .tindakan { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 10px; padding: 11px 18px; font: inherit; font-weight: 600; cursor: pointer; transition: all .15s; text-decoration: none; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 11px; padding: 11px 18px; font: inherit; font-weight: 600; cursor: pointer; transition: transform .1s, background .15s, box-shadow .15s; text-decoration: none; }
+    .btn:active { transform: scale(.98); }
     .btn-utama { background: var(--biru); color: #fff; }
     .btn-utama:hover { background: var(--biru-gelap); }
     .btn-kuning { background: var(--kuning); color: #3B2F00; }
-    .btn-kuning:hover { filter: brightness(.95); }
+    .btn-kuning:hover { filter: brightness(.96); }
     .btn-sekunder { background: var(--biru-muda); color: var(--biru); }
     .btn-sekunder:hover { background: #d7e8fa; }
     .btn-hantu { background: transparent; color: var(--teks2); }
     .btn-hantu:hover { color: var(--teks); }
+    .btn-putih { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.3); }
+    .btn-putih:hover { background: rgba(255,255,255,.25); }
     .btn:disabled { opacity: .55; cursor: not-allowed; }
     .btn-penuh { width: 100%; }
-    .btn-kecil { padding: 8px 12px; font-size: .9rem; }
+    .btn-kecil { padding: 7px 12px; font-size: .88rem; }
+    .chip { border: 1px solid var(--sempadan); background: #fff; padding: 7px 14px; border-radius: 999px; font: inherit; font-size: .9rem; cursor: pointer; color: var(--teks2); transition: all .15s; }
+    .chip:hover { border-color: var(--biru); color: var(--biru); }
+    .chip.aktif { background: var(--biru); border-color: var(--biru); color: #fff; }
 
-    /* Statistik dan kad */
+    /* Kad dan statistik */
     .grid { display: grid; gap: 16px; }
     .grid-4 { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
-    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-    .grid-acara { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+    .grid-2 { grid-template-columns: 1.4fr 1fr; }
+    .grid-acara { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
     .kad { background: var(--kad); border: 1px solid var(--sempadan); border-radius: var(--bucu); padding: 20px; box-shadow: var(--bayang); }
-    .statistik { display: flex; flex-direction: column; gap: 4px; margin-top: 24px; }
-    .statistik .nilai { font-size: 1.8rem; font-weight: 700; color: var(--biru-gelap); }
-    .statistik .label { color: var(--teks2); font-size: .9rem; }
-    .seksyen { margin-top: 32px; }
-    .seksyen-kepala { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
-    .acara-kad { display: flex; align-items: center; gap: 10px; font-weight: 600; }
-    .acara-kad .titik { width: 10px; height: 10px; border-radius: 50%; background: var(--biru); }
+    .kad.klik { cursor: pointer; transition: transform .15s, box-shadow .15s; }
+    .kad.klik:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(15,23,42,.1); }
+    .stat { display: flex; flex-direction: column; gap: 2px; }
+    .stat .nilai { font-size: 2rem; font-weight: 800; color: var(--biru-gelap); line-height: 1.1; }
+    .stat .label { color: var(--teks2); font-size: .9rem; }
+    .stat .ikon-stat { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--biru-muda); margin-bottom: 8px; font-size: 18px; }
+    .acara-kad { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 600; }
+    .acara-kad .meta { font-size: .8rem; color: var(--teks2); font-weight: 500; }
+    .acara-kad .titik { width: 10px; height: 10px; border-radius: 50%; background: var(--biru); flex: 0 0 auto; }
+
+    /* Carta bar */
+    .carta { display: flex; flex-direction: column; gap: 12px; }
+    .bar-baris { display: grid; grid-template-columns: 140px 1fr 42px; gap: 10px; align-items: center; font-size: .92rem; }
+    .bar-label { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-jejak { height: 18px; background: #EEF2F7; border-radius: 999px; overflow: hidden; display: flex; }
+    .bar-isi { height: 100%; animation: bar .8s ease-out; }
+    .bar-emas { background: var(--emas); } .bar-perak { background: var(--perak); } .bar-gangsa { background: var(--gangsa); }
+    .bar-nilai { text-align: right; font-weight: 700; }
+    .legenda { display: flex; gap: 14px; font-size: .85rem; color: var(--teks2); flex-wrap: wrap; margin-top: 6px; }
+    .legenda span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+    .legenda .l-emas::before { background: var(--emas); } .legenda .l-perak::before { background: var(--perak); } .legenda .l-gangsa::before { background: var(--gangsa); }
 
     /* Jadual */
-    .jadual { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .95rem; }
-    .jadual th { text-align: left; background: var(--biru-gelap); color: #fff; font-weight: 600; padding: 10px 12px; position: sticky; top: 0; }
-    .jadual th:first-child { border-top-left-radius: 10px; }
-    .jadual th:last-child { border-top-right-radius: 10px; }
+    .jadual { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .94rem; }
+    .jadual th { text-align: left; background: var(--biru-gelap); color: #fff; font-weight: 600; padding: 11px 12px; position: sticky; top: 0; white-space: nowrap; }
+    .jadual th:first-child { border-top-left-radius: 12px; }
+    .jadual th:last-child { border-top-right-radius: 12px; }
     .jadual td { padding: 10px 12px; border-bottom: 1px solid var(--sempadan); }
     .jadual tbody tr:nth-child(even) td { background: #FAFCFE; }
     .jadual tbody tr:hover td { background: var(--biru-muda); }
     .jadual .tengah { text-align: center; }
-    .jadual .pingat-emas { font-weight: 700; color: #B7791F; }
     .wrap-jadual { overflow: auto; border-radius: var(--bucu); border: 1px solid var(--sempadan); background: #fff; box-shadow: var(--bayang); }
-    .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .8rem; background: var(--sempadan); color: var(--teks2); }
-    .badge.hijau { background: #DCFCE7; color: #166534; }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; background: #EEF2F7; color: var(--teks2); font-weight: 600; }
+    .badge.biru { background: var(--biru-muda); color: var(--biru); }
+    .badge.emas { background: #FFF4CC; color: #7A5A00; }
+    .kedudukan { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-weight: 800; font-size: .85rem; background: #EEF2F7; color: var(--teks2); }
+    .kedudukan.k1 { background: var(--emas); color: #fff; } .kedudukan.k2 { background: var(--perak); color: #fff; } .kedudukan.k3 { background: var(--gangsa); color: #fff; }
+
+    /* Podium pemenang */
+    .podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: end; margin-top: 14px; }
+    .podium .tiang { border-radius: 12px 12px 4px 4px; padding: 12px 8px; text-align: center; color: #fff; }
+    .podium .tiang.p1 { background: linear-gradient(180deg, #E9B82A, var(--emas)); min-height: 140px; order: 2; }
+    .podium .tiang.p2 { background: linear-gradient(180deg, #A4B0C0, var(--perak)); min-height: 110px; order: 1; }
+    .podium .tiang.p3 { background: linear-gradient(180deg, #C98457, var(--gangsa)); min-height: 90px; order: 3; }
+    .podium .tiang b { display: block; font-size: .95rem; }
+    .podium .tiang small { opacity: .92; font-size: .8rem; }
+    .podium .tiang .masa { display: block; margin-top: 6px; font-weight: 700; }
+    .kad-acara-pemenang h3 { margin: 0; font-size: 1rem; }
+    .kad-acara-pemenang .sub { color: var(--teks2); font-size: .85rem; margin-bottom: 4px; }
+    .senarai-ringkas { display: flex; flex-direction: column; gap: 8px; }
+    .senarai-ringkas .item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--sempadan); border-radius: 12px; background: #fff; }
+    .senarai-ringkas .item .info { flex: 1; min-width: 0; }
+    .senarai-ringkas .item .info b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .senarai-ringkas .item .info small { color: var(--teks2); }
 
     /* Borang */
     label.tajuk { display: block; font-weight: 600; font-size: .92rem; margin: 14px 0 6px; }
-    input[type=text], input[type=password], select, textarea { width: 100%; padding: 11px 12px; border: 1px solid #CBD5E1; border-radius: 10px; font: inherit; background: #fff; color: var(--teks); transition: box-shadow .15s, border-color .15s; }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--biru); box-shadow: 0 0 0 3px rgba(11,92,173,.18); }
-    textarea { min-height: 120px; font-family: Consolas, monospace; font-size: .9rem; }
+    input[type=text], input[type=password], select { width: 100%; padding: 11px 12px; border: 1px solid #CBD5E1; border-radius: 11px; font: inherit; background: #fff; color: var(--teks); transition: box-shadow .15s, border-color .15s; }
+    input:focus, select:focus { outline: none; border-color: var(--biru); box-shadow: 0 0 0 3px rgba(11,92,173,.18); }
     .baris { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
     .baris > * { flex: 1; min-width: 150px; }
     .baris > .kecil { flex: 0 0 auto; min-width: 0; }
     .teks-kecil { color: var(--teks2); font-size: .88rem; margin: 6px 0 0; }
     .langkah { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
-    .langkah .no { width: 28px; height: 28px; border-radius: 50%; background: var(--biru); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .9rem; flex: 0 0 auto; }
+    .langkah .no { width: 28px; height: 28px; border-radius: 50%; background: var(--biru); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: .9rem; flex: 0 0 auto; }
+    .pil { display: inline-flex; align-items: center; gap: 6px; font-size: .92rem; cursor: pointer; }
+    .notis { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: .95rem; white-space: pre-line; }
+    .notis.ok { display: block; background: #DCFCE7; color: #166534; }
+    .notis.ralat { display: block; background: #FEE2E2; color: #991B1B; }
 
     /* Jadual pukal */
-    .wrap-pukal { overflow: auto; max-height: 460px; border: 1px solid var(--sempadan); border-radius: 10px; margin-top: 12px; }
+    .wrap-pukal { overflow: auto; max-height: 460px; border: 1px solid var(--sempadan); border-radius: 12px; margin-top: 12px; }
     table.pukal { border-collapse: collapse; font-size: .88rem; min-width: 100%; }
     table.pukal th, table.pukal td { border-bottom: 1px solid #EEF2F7; border-right: 1px solid #F1F5F9; padding: 4px 6px; white-space: nowrap; background: #fff; }
     table.pukal thead th { position: sticky; top: 0; background: var(--biru); color: #fff; z-index: 2; font-weight: 600; }
@@ -110,39 +158,54 @@
     table.pukal td input.kecil-input { width: 80px; }
     table.pukal td.gagal { background: #FEE2E2; }
 
-    /* Notis */
-    .notis { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: .95rem; white-space: pre-line; }
-    .notis.ok { display: block; background: #DCFCE7; color: #166534; }
-    .notis.ralat { display: block; background: #FEE2E2; color: #991B1B; }
-
     /* Admin */
-    .admin-tab { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 16px; background: #fff; padding: 6px; border-radius: 12px; border: 1px solid var(--sempadan); width: fit-content; max-width: 100%; }
-    .admin-tab button { border: 0; background: transparent; padding: 8px 14px; border-radius: 8px; font: inherit; font-weight: 600; color: var(--teks2); cursor: pointer; }
+    .admin-tab { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 16px; background: #fff; padding: 6px; border-radius: 13px; border: 1px solid var(--sempadan); width: fit-content; max-width: 100%; }
+    .admin-tab button { border: 0; background: transparent; padding: 8px 14px; border-radius: 9px; font: inherit; font-weight: 600; color: var(--teks2); cursor: pointer; }
     .admin-tab button.aktif { background: var(--biru); color: #fff; }
     .sub { display: none; }
     .sub.aktif { display: block; }
-    .log-masuk { max-width: 420px; margin: 40px auto; }
-    .pil { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; }
+    .log-masuk { max-width: 440px; margin: 40px auto; }
 
-    footer { text-align: center; color: var(--teks2); font-size: .88rem; padding: 24px; }
+    /* Cetakan */
+    .cetak-sahaja { display: none; }
+    @media print {
+      body { background: #fff; }
+      .nav, footer, .no-cetak, main > section:not(.cetak-aktif), .admin-tab { display: none !important; }
+      .view { display: none !important; }
+      .view.cetak-aktif { display: block !important; animation: none; }
+      .view.cetak-aktif .no-cetak { display: none !important; }
+      .kad, .wrap-jadual { box-shadow: none; }
+      main { padding: 0; max-width: none; }
+      .podium .tiang { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .bar-isi { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .jadual th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .kad.cetak-kepala { page-break-after: avoid; }
+      .kad.cetak-kepala, .kad-acara-pemenang, .cetak-blok { page-break-inside: avoid; }
+    }
+
+    footer { text-align: center; color: var(--teks2); font-size: .88rem; padding: 26px 16px; }
 
     @media (max-width: 640px) {
       h1 { font-size: 1.5rem; }
-      .hero { padding: 24px 18px; }
+      .hero { padding: 26px 20px; }
       .hero h1 { font-size: 1.6rem; }
-      .menu a { padding: 6px 10px; font-size: .88rem; }
+      .menu a { padding: 6px 10px; font-size: .86rem; }
+      .bar-baris { grid-template-columns: 96px 1fr 34px; }
+      .podium .tiang.p1 { min-height: 110px; }
     }
   </style>
 </head>
 <body>
 
-  <nav class="nav">
+  <nav class="nav no-cetak">
     <div class="nav-dalam">
-      <div class="logo"><span class="ikon">&#9733;</span> <span id="nama-logo">Sukan Rumah</span></div>
+      <div class="logo"><span class="ikon">&#9733;</span><span>Sukan Rumah</span></div>
       <div class="menu">
         <a href="#utama" data-view="utama">Utama</a>
         <a href="#jadual" data-view="jadual">Jadual</a>
+        <a href="#keputusan" data-view="keputusan">Keputusan</a>
         <a href="#pingat" data-view="pingat">Pingat</a>
+        <a href="#pemenang" data-view="pemenang">Pemenang</a>
         <a href="#daftar" data-view="daftar">Daftar</a>
         <a href="#admin" data-view="admin">Admin</a>
       </div>
@@ -155,60 +218,113 @@
     <section class="view" id="v-utama">
       <div class="hero">
         <h1 id="hero-tajuk">Sukan Rumah IPG Kampus Darulaman</h1>
-        <p>Daftar peserta, lihat jadual acara, dan ikuti kutipan pingat setiap rumah sukan.</p>
+        <p>Daftar peserta, ikuti jadual acara, lihat keputusan dan kutipan pingat setiap rumah sukan.</p>
         <div class="tindakan">
           <a class="btn btn-kuning" href="#daftar">Daftar peserta</a>
-          <a class="btn btn-sekunder" href="#pingat">Lihat pingat</a>
+          <a class="btn btn-putih" href="#keputusan">Lihat keputusan</a>
+          <a class="btn btn-putih" href="#pemenang">Pemenang</a>
         </div>
       </div>
-      <div class="grid grid-4 statistik-wrap" id="statistik"></div>
-      <div class="seksyen">
-        <div class="seksyen-kepala"><h2>Kedudukan pingat</h2><a href="#pingat">Lihat semua</a></div>
-        <div class="kad" id="pingat-ringkas"><p class="teks-kecil">Memuatkan...</p></div>
+
+      <div class="grid grid-4 seksyen" id="statistik"></div>
+
+      <div class="grid grid-2 seksyen">
+        <div class="kad">
+          <div class="kepala-seksyen"><h2>Kutipan pingat</h2><a href="#pingat">Lihat jadual penuh &rarr;</a></div>
+          <div class="carta" id="carta-pingat"><p class="teks-kecil">Memuatkan...</p></div>
+          <div class="legenda"><span class="l-emas">Emas</span><span class="l-perak">Perak</span><span class="l-gangsa">Gangsa</span></div>
+        </div>
+        <div class="kad">
+          <div class="kepala-seksyen"><h2>Keputusan terkini</h2><a href="#keputusan">Semua &rarr;</a></div>
+          <div class="senarai-ringkas" id="terkini"></div>
+        </div>
       </div>
+
       <div class="seksyen">
-        <div class="seksyen-kepala"><h2>Acara</h2><a href="#jadual">Lihat jadual</a></div>
+        <div class="kepala-seksyen"><h2>Acara</h2><a href="#jadual">Jadual penuh &rarr;</a></div>
         <div class="grid grid-acara" id="acara-ringkas"></div>
       </div>
     </section>
 
     <!-- JADUAL -->
     <section class="view" id="v-jadual">
-      <h1>Jadual acara</h1>
-      <p class="subtajuk">Senarai acara yang dipertandingkan.</p>
+      <div class="kepala-seksyen">
+        <div><h1>Jadual acara</h1><p class="subtajuk" style="margin:0">Klik mana-mana acara untuk lihat keputusannya.</p></div>
+        <div class="baris" style="flex:0 0 auto">
+          <input type="text" id="cari-acara" placeholder="Cari acara..." style="min-width:220px" />
+        </div>
+      </div>
+      <div class="baris" style="margin:12px 0 18px">
+        <button class="chip aktif" data-kelas="">Semua</button>
+        <button class="chip" data-kelas="L">Lelaki</button>
+        <button class="chip" data-kelas="P">Perempuan</button>
+      </div>
       <div class="grid grid-acara" id="acara-penuh"></div>
+    </section>
+
+    <!-- KEPUTUSAN (Buku Keputusan) -->
+    <section class="view" id="v-keputusan">
+      <div class="kepala-seksyen">
+        <div><h1>Buku keputusan</h1><p class="subtajuk" style="margin:0">Keputusan rasmi mengikut acara dan kelas.</p></div>
+        <div class="baris no-cetak" style="flex:0 0 auto">
+          <button class="btn btn-sekunder" id="cetak-keputusan">Cetak keputusan</button>
+        </div>
+      </div>
+      <div class="kad no-cetak" style="margin-bottom:16px">
+        <div class="baris">
+          <div><label class="tajuk" for="kp-acara">Acara</label><select id="kp-acara"></select></div>
+          <div><label class="tajuk" for="kp-kelas">Kelas</label>
+            <select id="kp-kelas"><option value="L">Lelaki</option><option value="P">Perempuan</option></select></div>
+        </div>
+      </div>
+      <div class="cetak-blok" id="kp-keluaran"></div>
     </section>
 
     <!-- PINGAT -->
     <section class="view" id="v-pingat">
-      <h1>Kutipan pingat</h1>
-      <p class="subtajuk">Kedudukan rumah sukan mengikut emas, perak dan gangsa.</p>
+      <div class="kepala-seksyen">
+        <div><h1>Kutipan pingat</h1><p class="subtajuk" style="margin:0">Kedudukan rumah sukan mengikut emas, perak dan gangsa.</p></div>
+        <div class="baris no-cetak" style="flex:0 0 auto"><button class="btn btn-sekunder" id="cetak-pingat">Cetak kutipan pingat</button></div>
+      </div>
+      <div class="kad" style="margin-bottom:16px"><div class="carta" id="carta-pingat-penuh"></div>
+        <div class="legenda"><span class="l-emas">Emas</span><span class="l-perak">Perak</span><span class="l-gangsa">Gangsa</span></div></div>
       <div class="wrap-jadual">
         <table class="jadual" id="jadual-pingat">
           <thead><tr>
-            <th>#</th><th>Rumah Sukan</th><th class="tengah">Emas</th><th class="tengah">Perak</th><th class="tengah">Gangsa</th><th class="tengah">Jumlah</th>
+            <th>Kedudukan</th><th>Rumah Sukan</th><th class="tengah">Emas</th><th class="tengah">Perak</th><th class="tengah">Gangsa</th><th class="tengah">Jumlah</th>
           </tr></thead>
           <tbody></tbody>
         </table>
       </div>
     </section>
 
+    <!-- PEMENANG -->
+    <section class="view" id="v-pemenang">
+      <div class="kepala-seksyen">
+        <div><h1>Pemenang</h1><p class="subtajuk" style="margin:0">Tiga teratas bagi setiap acara.</p></div>
+        <div class="baris no-cetak" style="flex:0 0 auto">
+          <button class="btn btn-sekunder" id="cetak-pemenang">Cetak pemenang</button>
+        </div>
+      </div>
+      <div class="baris no-cetak" style="margin:12px 0 18px">
+        <button class="chip aktif" data-pkelas="">Semua</button>
+        <button class="chip" data-pkelas="L">Lelaki</button>
+        <button class="chip" data-pkelas="P">Perempuan</button>
+      </div>
+      <div class="grid grid-acara" id="pemenang-senarai" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))"></div>
+    </section>
+
     <!-- DAFTAR -->
     <section class="view" id="v-daftar">
       <h1>Pendaftaran rumah sukan</h1>
-      <p class="subtajuk">Ketua rumah masukkan kod akses rumah, kemudian daftar peserta sama ada satu persatu atau sekali gus.</p>
+      <p class="subtajuk">Ketua rumah masukkan kod akses, kemudian daftar peserta sama ada satu persatu atau sekali gus.</p>
 
       <div class="kad">
         <div class="langkah"><span class="no">1</span><strong>Pilih rumah dan masukkan kod akses</strong></div>
         <div class="baris">
-          <div>
-            <label class="tajuk" for="d-rumah">Rumah Sukan</label>
-            <select id="d-rumah"></select>
-          </div>
-          <div>
-            <label class="tajuk" for="d-kod">Kod akses</label>
-            <input type="text" id="d-kod" placeholder="Masukkan kod" autocomplete="off" style="text-transform:uppercase" />
-          </div>
+          <div><label class="tajuk" for="d-rumah">Rumah Sukan</label><select id="d-rumah"></select></div>
+          <div><label class="tajuk" for="d-kod">Kod akses</label>
+            <input type="text" id="d-kod" placeholder="Masukkan kod" autocomplete="off" style="text-transform:uppercase" /></div>
           <div class="kecil"><button type="button" class="btn btn-utama" id="d-buka">Buka</button></div>
         </div>
         <p class="teks-kecil">Kod akses diberikan oleh pengurus sukan. Ia hanya membuka pendaftaran rumah anda.</p>
@@ -276,7 +392,8 @@
 
         <div class="sub aktif" id="sub-ringkasan">
           <div class="grid grid-4" id="a-statistik"></div>
-          <div class="seksyen kad"><h2>Kedudukan pingat</h2><div class="wrap-jadual"><table class="jadual" id="a-pingat"><thead><tr><th>Rumah</th><th class="tengah">Emas</th><th class="tengah">Perak</th><th class="tengah">Gangsa</th><th class="tengah">Jumlah</th></tr></thead><tbody></tbody></table></div></div>
+          <div class="seksyen kad"><h2>Kedudukan pingat</h2>
+            <div class="wrap-jadual"><table class="jadual" id="a-pingat"><thead><tr><th>Rumah</th><th class="tengah">Emas</th><th class="tengah">Perak</th><th class="tengah">Gangsa</th><th class="tengah">Jumlah</th></tr></thead><tbody></tbody></table></div></div>
         </div>
 
         <div class="sub" id="sub-rumah">
@@ -308,7 +425,6 @@
             <button class="btn btn-utama" id="k-hantar" style="margin-top:16px">Simpan keputusan</button>
             <div class="notis" id="k-notis"></div>
           </div>
-          <div class="seksyen wrap-jadual"><table class="jadual" id="a-keputusan"><thead><tr><th>Acara</th><th>Kelas</th><th class="tengah">Tempat</th><th>Nama</th><th>Rumah</th><th>Masa</th></tr></thead><tbody></tbody></table></div>
         </div>
       </div>
     </section>
@@ -324,34 +440,44 @@
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const sahkanNotis = (el, teks, ok) => { el.textContent = teks; el.className = "notis " + (ok ? "ok" : "ralat"); };
+    const KELAS_LABEL = { L: "Lelaki", P: "Perempuan" };
+    const AMBILAN = ["PSIMP", "PDPP", "PPSIMP"];
 
-    let cfg = null;                 // data awam
-    let ambilanList = [];
-    let kodSemasa = "", rumahSemasa = "";
-    let barisId = 0;
+    let cfg = null;
+    let kodSemasa = "", rumahSemasa = "", barisId = 0;
     let kunciAdmin = sessionStorage.getItem("kunciAdmin") || "";
+    let dataAdmin = null;
 
     // ---------- Navigasi ----------
-    const VIEWS = ["utama", "jadual", "pingat", "daftar", "admin"];
+    const VIEWS = ["utama", "jadual", "keputusan", "pingat", "pemenang", "daftar", "admin"];
     function tunjuk() {
       const h = (location.hash || "#utama").slice(1);
       const v = VIEWS.indexOf(h) !== -1 ? h : "utama";
       VIEWS.forEach((x) => $("v-" + x).classList.toggle("aktif", x === v));
       document.querySelectorAll(".menu a").forEach((a) => a.classList.toggle("aktif", a.dataset.view === v));
-      if (v === "admin" && kunciAdmin) muatAdmin();
-      window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+      if (v === "admin" && kunciAdmin && cfg) muatAdmin();
+      window.scrollTo(0, 0);
     }
     window.addEventListener("hashchange", tunjuk);
+
+    // Kira naik nilai statistik
+    function kiraNaik(el, nilai) {
+      const mula = performance.now(), dur = 700;
+      function tick(t) {
+        const p = Math.min(1, (t - mula) / dur);
+        el.textContent = Math.round(nilai * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
 
     // ---------- Data awam ----------
     function muatAwam() {
       return fetch(API_URL + "?action=awam").then((r) => r.json()).then((res) => {
         if (!res.ok) throw new Error(res.mesej || "Gagal memuatkan data.");
         cfg = res;
-        $("nama-logo").textContent = "Sukan Rumah";
         $("hero-tajuk").textContent = res.kejohanan;
-        ambilanList = ["PSIMP", "PDPP", "PPSIMP"];
-        paparUtama(); paparPingat(); paparJadual(); isiDaftar(); isiAdminPilihan();
+        paparUtama(); paparPingat(); paparJadual(); paparKeputusan(); paparPemenang(); isiDaftar(); isiAdminPilihan();
       });
     }
 
@@ -359,38 +485,105 @@
       const jumlah = cfg.rumah.reduce((a, r) => a + r.jumlah, 0);
       const L = cfg.rumah.reduce((a, r) => a + r.L, 0);
       const P = cfg.rumah.reduce((a, r) => a + r.P, 0);
-      $("statistik").innerHTML = [
-        ["Rumah sukan", cfg.rumah.length], ["Peserta didaftar", jumlah], ["Lelaki", L], ["Perempuan", P], ["Acara", cfg.acara.length],
-      ].map(([l, n]) => `<div class="kad statistik"><span class="nilai">${n}</span><span class="label">${l}</span></div>`).join("");
-      $("acara-ringkas").innerHTML = cfg.acara.slice(0, 6).map((a) =>
-        `<div class="kad acara-kad"><span class="titik"></span>${esc(a)}</div>`).join("");
+      const kad = [["&#127942;", cfg.rumah.length, "Rumah sukan"], ["&#128101;", jumlah, "Peserta didaftar"], ["&#127937;", cfg.acara.length, "Acara"], ["&#127941;", cfg.keputusan.length, "Keputusan direkod"]];
+      $("statistik").innerHTML = kad.map(([ikon, n, l]) =>
+        `<div class="kad stat"><span class="ikon-stat">${ikon}</span><span class="nilai" data-nilai="${n}">0</span><span class="label">${l}</span></div>`).join("");
+      document.querySelectorAll("#statistik .nilai").forEach((el) => kiraNaik(el, Number(el.dataset.nilai)));
+
+      $("acara-ringkas").innerHTML = cfg.acara.slice(0, 8).map((a) => `<a class="kad klik acara-kad" href="#keputusan" data-acara="${esc(a)}"><span><span class="titik"></span> ${esc(a)}</span><span class="meta">Lihat &rarr;</span></a>`).join("");
+      $("terkini").innerHTML = cfg.keputusan.slice(-5).reverse().map((k) =>
+        `<div class="item"><span class="kedudukan k${k.tempat}">${k.tempat}</span><div class="info"><b>${esc(k.nama)}</b><small>${esc(k.acara)} &middot; ${esc(k.rumah)}</small></div></div>`).join("")
+        || `<p class="teks-kecil">Belum ada keputusan.</p>`;
+    }
+
+    function carta(baris, maks) {
+      return baris.map((p) => {
+        const w = (n) => (maks ? Math.round((n / maks) * 100) : 0);
+        return `<div class="bar-baris">
+          <div class="bar-label" title="${esc(p.rumah)}">${esc(p.rumah)}</div>
+          <div class="bar-jejak">
+            <div class="bar-isi bar-emas" style="width:${w(p.emas)}%"></div>
+            <div class="bar-isi bar-perak" style="width:${w(p.perak)}%"></div>
+            <div class="bar-isi bar-gangsa" style="width:${w(p.gangsa)}%"></div>
+          </div>
+          <div class="bar-nilai">${p.jumlah || 0}</div>
+        </div>`;
+      }).join("");
     }
 
     function paparPingat() {
-      const baris = cfg.pingat.slice().sort((a, b) => b.emas - a.emas || b.perak - a.perak || b.gangsa - a.gangsa);
-      const isi = baris.map((p, i) => `<tr>
-        <td>${i + 1}</td><td><strong>${esc(p.rumah)}</strong></td>
-        <td class="tengah pingat-emas">${p.emas || 0}</td><td class="tengah">${p.perak || 0}</td><td class="tengah">${p.gangsa || 0}</td>
-        <td class="tengah"><strong>${p.jumlah || 0}</strong></td></tr>`).join("");
-      $("jadual-pingat").querySelector("tbody").innerHTML = isi || `<tr><td colspan="6">Belum ada keputusan.</td></tr>`;
-      const atas = baris.slice(0, 3);
-      $("pingat-ringkas").innerHTML = atas.length ? `<table class="jadual"><tbody>${atas.map((p, i) =>
-        `<tr><td style="width:40px">${i + 1}</td><td><strong>${esc(p.rumah)}</strong></td><td class="tengah">🥇 ${p.emas || 0} &nbsp; 🥈 ${p.perak || 0} &nbsp; 🥉 ${p.gangsa || 0}</td></tr>`).join("")}</tbody></table>`
-        : `<p class="teks-kecil">Belum ada keputusan.</p>`;
+      const susun = cfg.pingat.slice().sort((a, b) => b.emas - a.emas || b.perak - a.perak || b.gangsa - a.gangsa);
+      const maks = Math.max(1, ...susun.map((p) => p.jumlah || 0));
+      const ada = susun.some((p) => p.jumlah > 0);
+      $("carta-pingat").innerHTML = ada ? carta(susun.slice(0, 6), maks) : `<p class="teks-kecil">Belum ada pingat direkod.</p>`;
+      $("carta-pingat-penuh").innerHTML = ada ? carta(susun, maks) : `<p class="teks-kecil">Belum ada pingat direkod.</p>`;
+      $("jadual-pingat").querySelector("tbody").innerHTML = susun.map((p, i) => `<tr>
+        <td><span class="kedudukan ${i < 3 ? "k" + (i + 1) : ""}">${i + 1}</span></td>
+        <td><strong>${esc(p.rumah)}</strong></td>
+        <td class="tengah">${p.emas || 0}</td><td class="tengah">${p.perak || 0}</td><td class="tengah">${p.gangsa || 0}</td>
+        <td class="tengah"><strong>${p.jumlah || 0}</strong></td></tr>`).join("")
+        || `<tr><td colspan="6">Belum ada keputusan.</td></tr>`;
     }
 
+    let jadualKelas = "";
     function paparJadual() {
-      $("acara-penuh").innerHTML = cfg.acara.map((a) => `<div class="kad acara-kad"><span class="titik"></span>${esc(a)}</div>`).join("");
+      const q = $("cari-acara").value.trim().toLowerCase();
+      $("acara-penuh").innerHTML = cfg.acara.filter((a) => a.toLowerCase().indexOf(q) !== -1).map((a) => {
+        const jumlah = cfg.keputusan.filter((k) => k.acara === a && (!jadualKelas || k.kelas === jadualKelas)).length;
+        return `<a class="kad klik acara-kad" href="#keputusan" data-acara="${esc(a)}"><span><span class="titik"></span> ${esc(a)}</span><span class="meta">${jumlah ? jumlah + " keputusan" : "Belum ada"}</span></a>`;
+      }).join("") || `<p class="teks-kecil">Tiada acara sepadan.</p>`;
+    }
+
+    // Buku keputusan
+    function paparKeputusan() {
+      const sel = $("kp-acara");
+      const semasa = sel.value;
+      sel.innerHTML = cfg.acara.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
+      if (semasa) sel.value = semasa;
+      paparKeluaran();
+    }
+    function paparKeluaran() {
+      const acara = $("kp-acara").value, kelas = $("kp-kelas").value;
+      const senarai = cfg.keputusan.filter((k) => k.acara === acara && k.kelas === kelas).sort((a, b) => a.tempat - b.tempat);
+      $("kp-keluaran").innerHTML = `<div class="kad">
+        <div class="kepala-seksyen"><div><h2>${esc(acara)}</h2><span class="badge biru">${KELAS_LABEL[kelas]}</span></div>
+        <span class="teks-kecil">${esc(cfg.kejohanan)}</span></div>
+        ${senarai.length ? `<div class="wrap-jadual"><table class="jadual"><thead><tr><th>Tempat</th><th>Nama</th><th>Rumah</th><th>Masa / catatan</th></tr></thead><tbody>
+          ${senarai.map((k) => `<tr><td><span class="kedudukan k${k.tempat}">${k.tempat}</span></td><td><strong>${esc(k.nama)}</strong></td><td>${esc(k.rumah)}</td><td>${esc(k.masa)}</td></tr>`).join("")}
+        </tbody></table></div>` : `<p class="teks-kecil">Belum ada keputusan untuk acara ini.</p>`}
+      </div>`;
+    }
+
+    // Pemenang
+    let pemenangKelas = "";
+    function paparPemenang() {
+      const acaraList = cfg.acara.filter((a) => !pemenangKelas || cfg.keputusan.some((k) => k.acara === a && k.kelas === pemenangKelas));
+      const kad = acaraList.map((a) => {
+        const kelasList = pemenangKelas ? [pemenangKelas] : ["L", "P"];
+        return kelasList.map((kl) => {
+          const top = cfg.keputusan.filter((k) => k.acara === a && k.kelas === kl).sort((x, y) => x.tempat - y.tempat).slice(0, 3);
+          if (!top.length) return "";
+          const p = (t) => top.find((k) => k.tempat === t);
+          const tiang = (t, cls) => {
+            const k = p(t);
+            return k ? `<div class="tiang ${cls}"><b>${esc(k.nama)}</b><small>${esc(k.rumah)}</small><span class="masa">${esc(k.masa)}</span></div>` : `<div></div>`;
+          };
+          return `<div class="kad kad-acara-pemenang cetak-blok">
+            <h3>${esc(a)}</h3><div class="sub">${KELAS_LABEL[kl]}</div>
+            <div class="podium">${tiang(2, "p2")}${tiang(1, "p1")}${tiang(3, "p3")}</div>
+          </div>`;
+        }).join("");
+      }).join("");
+      $("pemenang-senarai").innerHTML = kad || `<p class="teks-kecil">Belum ada keputusan.</p>`;
     }
 
     // ---------- Pendaftaran ----------
     function isiDaftar() {
       $("d-rumah").innerHTML = '<option value="">-- Pilih rumah sukan --</option>' + cfg.rumah.map((r) => `<option value="${esc(r.rumah)}">${esc(r.rumah)}</option>`).join("");
-      $("d-ambilan").innerHTML = '<option value="">-- Pilih --</option>' + ambilanList.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
+      $("d-ambilan").innerHTML = '<option value="">-- Pilih --</option>' + AMBILAN.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
       $("d-acara").innerHTML = cfg.acara.map((a) => `<label class="pil"><input type="checkbox" value="${esc(a)}" /> ${esc(a)}</label>`).join("");
       $("d-kepala").innerHTML = `<tr><th>Nama peserta</th><th>Jantina</th><th>Ambilan</th><th>Kelas</th>${cfg.acara.map((a) => `<th class="acara" title="${esc(a)}">${esc(a)}</th>`).join("")}</tr>`;
     }
-
     function tambahBaris() {
       const id = ++barisId;
       const tr = document.createElement("tr");
@@ -398,7 +591,7 @@
       tr.innerHTML = `
         <td class="nama"><input type="text" class="f-nama" placeholder="NAMA PENUH" autocomplete="off" /></td>
         <td><select class="f-jantina"><option value="">-</option><option value="L">L</option><option value="P">P</option></select></td>
-        <td><select class="f-ambilan"><option value="">-</option>${ambilanList.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("")}</select></td>
+        <td><select class="f-ambilan"><option value="">-</option>${AMBILAN.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("")}</select></td>
         <td><input type="text" class="kecil-input f-kelas" placeholder="A1" autocomplete="off" /></td>
         ${cfg.acara.map((a) => `<td class="acara"><input type="checkbox" class="f-acara" value="${esc(a)}" /></td>`).join("")}`;
       $("d-badan").appendChild(tr);
@@ -417,7 +610,6 @@
         acara: Array.from(tr.querySelectorAll(".f-acara:checked")).map((c) => c.value),
       })).filter((b) => b.nama || b.acara.length);
     }
-
     function urai(teks) {
       const baris = teks.replace(/\r/g, "").split("\n").filter((l) => l.trim());
       if (!baris.length) return [];
@@ -430,10 +622,8 @@
       return rows.map((r) => ({ nama: (r[1] || "").toUpperCase(), jantina: (r[2] || "").toUpperCase(), ambilan: r[3] || "", kelas: r[4] || "",
         acara: (r[5] || "").split(";").map((a) => a.trim()).filter(Boolean) }));
     }
-
     function bukaRumah() {
-      const rumah = $("d-rumah").value, kod = $("d-kod").value.trim().toUpperCase();
-      const notis = $("d-notis");
+      const rumah = $("d-rumah").value, kod = $("d-kod").value.trim().toUpperCase(), notis = $("d-notis");
       if (!rumah) return sahkanNotis(notis, "Pilih rumah sukan dahulu.", false);
       if (!kod) return sahkanNotis(notis, "Masukkan kod akses rumah.", false);
       fetch(API_URL + "?action=senarai&rumah=" + encodeURIComponent(rumah) + "&kod=" + encodeURIComponent(kod))
@@ -447,19 +637,16 @@
         })
         .catch((err) => { kodSemasa = ""; rumahSemasa = ""; $("d-pukal").style.display = "none"; $("d-individu").style.display = "none"; sahkanNotis(notis, "Ralat: " + err.message, false); });
     }
-
     $("d-buka").addEventListener("click", bukaRumah);
     $("d-kod").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); bukaRumah(); } });
     $("d-tambah").addEventListener("click", () => { for (let i = 0; i < 10; i++) tambahBaris(); kiraBaris(); });
     $("d-badan").addEventListener("input", kiraBaris);
-
     $("d-templat").addEventListener("click", () => {
       const isi = "Rumah,Nama,Jantina,Ambilan,Kelas,Acara\r\n" + `${rumahSemasa},CONTOH NAMA BIN ABU,L,PSIMP,A1,100 m;LOMPAT JAUH\r\n`;
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob(["\ufeff" + isi], { type: "text/csv;charset=utf-8" }));
       a.download = `templat-${rumahSemasa.toLowerCase()}.csv`; a.click();
     });
-
     $("d-muatnaik").addEventListener("click", () => {
       const f = $("d-fail").files[0];
       if (!f) return sahkanNotis($("d-notis-pukal"), "Pilih fail CSV dahulu.", false);
@@ -479,7 +666,6 @@
         kiraBaris();
       });
     });
-
     $("d-simpan").addEventListener("click", () => {
       const notis = $("d-notis-pukal");
       const baris = bacaBaris().filter((b) => b.nama);
@@ -507,7 +693,6 @@
         .catch((err) => sahkanNotis(notis, "Ralat: " + err.message, false))
         .finally(() => { btn.disabled = false; btn.textContent = "Simpan semua"; });
     });
-
     $("d-borang").addEventListener("submit", (e) => {
       e.preventDefault();
       const notis = $("d-notis-individu");
@@ -527,52 +712,44 @@
         .finally(() => { btn.disabled = false; btn.textContent = "Hantar pendaftaran"; });
     });
 
-    // ---------- Admin ----------
-    function isiAdminPilihan() {
-      $("k-acara").innerHTML = cfg.acara.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
+    // ---------- Cetakan ----------
+    function cetak(idView) {
+      const v = $(idView);
+      document.querySelectorAll(".view").forEach((x) => x.classList.remove("cetak-aktif"));
+      v.classList.add("cetak-aktif");
+      window.print();
+      setTimeout(() => v.classList.remove("cetak-aktif"), 500);
     }
 
+    // ---------- Admin ----------
+    function isiAdminPilihan() { $("k-acara").innerHTML = cfg.acara.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join(""); }
     function postAdmin(body) {
       return fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(Object.assign({ kunci: kunciAdmin }, body)) }).then((r) => r.json());
     }
-
-    let dataAdmin = null;
     function muatAdmin() {
       postAdmin({ action: "adminData" }).then((res) => {
         if (!res.ok) { kunciAdmin = ""; sessionStorage.removeItem("kunciAdmin"); return sahkanNotis($("a-notis"), res.mesej || "Kunci tidak sah.", false); }
         dataAdmin = res;
-        $("admin-log").style.display = "none";
-        $("admin-panel").style.display = "";
+        $("admin-log").style.display = "none"; $("admin-panel").style.display = "";
         paparAdmin();
       }).catch((err) => sahkanNotis($("a-notis"), "Ralat: " + err.message, false));
     }
-
     function paparAdmin() {
       const d = dataAdmin;
       const L = d.peserta.filter((p) => p.jantina === "L").length, P = d.peserta.filter((p) => p.jantina === "P").length;
       $("a-statistik").innerHTML = [["Peserta", d.peserta.length], ["Lelaki", L], ["Perempuan", P], ["Keputusan", d.keputusan.length]]
-        .map(([l, n]) => `<div class="kad statistik"><span class="nilai">${n}</span><span class="label">${l}</span></div>`).join("");
-
+        .map(([l, n]) => `<div class="kad stat"><span class="nilai">${n}</span><span class="label">${l}</span></div>`).join("");
       const pingat = d.pingat.slice().sort((a, b) => b.emas - a.emas || b.perak - a.perak || b.gangsa - a.gangsa);
       $("a-pingat").querySelector("tbody").innerHTML = pingat.map((p) => `<tr><td><strong>${esc(p.rumah)}</strong></td>
         <td class="tengah">${p.emas || 0}</td><td class="tengah">${p.perak || 0}</td><td class="tengah">${p.gangsa || 0}</td><td class="tengah"><strong>${p.jumlah || 0}</strong></td></tr>`).join("");
-
       $("a-rumah").querySelector("tbody").innerHTML = d.rumah.map((r) => `<tr><td><strong>${esc(r.rumah)}</strong></td>
-        <td class="tengah">${r.L}</td><td class="tengah">${r.P}</td><td class="tengah">${r.jumlah}</td>
-        <td><code>${esc(r.kod)}</code></td></tr>`).join("");
-
+        <td class="tengah">${r.L}</td><td class="tengah">${r.P}</td><td class="tengah">${r.jumlah}</td><td><code>${esc(r.kod)}</code></td></tr>`).join("");
       const tapis = $("a-tapis");
       if (tapis.options.length === 1) tapis.insertAdjacentHTML("beforeend", d.rumah.map((r) => `<option value="${esc(r.rumah)}">${esc(r.rumah)}</option>`).join(""));
       $("k-rumah").innerHTML = d.rumah.map((r) => `<option value="${esc(r.rumah)}">${esc(r.rumah)}</option>`).join("");
-      if (!$("k-acara").options.length) isiAdminPilihan();
       paparPeserta();
-
-      $("a-keputusan").querySelector("tbody").innerHTML = d.keputusan.map((k) => `<tr><td>${esc(k.acara)}</td><td>${esc(k.kelas)}</td>
-        <td class="tengah">${esc(k.tempat)}</td><td>${esc(k.nama)}</td><td>${esc(k.rumah)}</td><td>${esc(k.masa)}</td></tr>`).join("")
-        || `<tr><td colspan="6">Belum ada keputusan.</td></tr>`;
     }
-
     function paparPeserta() {
       const q = $("a-cari").value.trim().toUpperCase(), r = $("a-tapis").value;
       const senarai = dataAdmin.peserta.filter((p) => (!r || p.rumah === r) && (!q || p.nama.indexOf(q) !== -1 || p.no.indexOf(q) !== -1));
@@ -582,12 +759,10 @@
     }
     $("a-cari").addEventListener("input", paparPeserta);
     $("a-tapis").addEventListener("change", paparPeserta);
-
     document.querySelectorAll(".admin-tab button").forEach((b) => b.addEventListener("click", () => {
       document.querySelectorAll(".admin-tab button").forEach((x) => x.classList.toggle("aktif", x === b));
       document.querySelectorAll(".sub").forEach((s) => s.classList.toggle("aktif", s.id === "sub-" + b.dataset.sub));
     }));
-
     $("a-masuk").addEventListener("click", () => {
       const kunci = $("a-kunci").value.trim();
       if (!kunci) return sahkanNotis($("a-notis"), "Masukkan kunci admin.", false);
@@ -600,12 +775,10 @@
       }).catch((err) => sahkanNotis($("a-notis"), "Ralat: " + err.message, false));
     });
     $("a-kunci").addEventListener("keydown", (e) => { if (e.key === "Enter") $("a-masuk").click(); });
-
     $("a-keluar").addEventListener("click", () => {
       kunciAdmin = ""; sessionStorage.removeItem("kunciAdmin"); dataAdmin = null;
       $("admin-panel").style.display = "none"; $("admin-log").style.display = "";
     });
-
     $("k-hantar").addEventListener("click", () => {
       const notis = $("k-notis");
       const body = { action: "adminKeputusan", acara: $("k-acara").value, kelas: $("k-kelas").value,
@@ -614,17 +787,44 @@
       const btn = $("k-hantar"); btn.disabled = true;
       postAdmin(body).then((res) => {
         if (!res.ok) return sahkanNotis(notis, res.mesej, false);
-        sahkanNotis(notis, "Keputusan disimpan.", true);
+        sahkanNotis(notis, "Keputusan disimpan. Muat semula laman untuk melihat dalam buku keputusan.", true);
         $("k-nama").value = ""; $("k-masa").value = "";
         muatAdmin();
       }).catch((err) => sahkanNotis(notis, "Ralat: " + err.message, false))
         .finally(() => { btn.disabled = false; });
     });
 
+    // ---------- Interaksi ----------
+    document.addEventListener("click", (e) => {
+      const acaraKad = e.target.closest("[data-acara]");
+      if (acaraKad && acaraKad.getAttribute("href") === "#keputusan") {
+        $("kp-acara").value = acaraKad.dataset.acara;
+        paparKeluaran();
+      }
+      const chip = e.target.closest(".chip[data-kelas]");
+      if (chip) {
+        jadualKelas = chip.dataset.kelas;
+        document.querySelectorAll(".chip[data-kelas]").forEach((c) => c.classList.toggle("aktif", c === chip));
+        paparJadual();
+      }
+      const pchip = e.target.closest(".chip[data-pkelas]");
+      if (pchip) {
+        pemenangKelas = pchip.dataset.pkelas;
+        document.querySelectorAll(".chip[data-pkelas]").forEach((c) => c.classList.toggle("aktif", c === pchip));
+        paparPemenang();
+      }
+    });
+    $("cari-acara").addEventListener("input", paparJadual);
+    $("kp-acara").addEventListener("change", paparKeluaran);
+    $("kp-kelas").addEventListener("change", paparKeluaran);
+    $("cetak-keputusan").addEventListener("click", () => cetak("v-keputusan"));
+    $("cetak-pingat").addEventListener("click", () => cetak("v-pingat"));
+    $("cetak-pemenang").addEventListener("click", () => cetak("v-pemenang"));
+
     // ---------- Mula ----------
-    muatAwam().then(() => { tunjuk(); if (kunciAdmin && location.hash === "#admin") muatAdmin(); })
-      .catch((err) => { sahkanNotis($("d-notis"), "Ralat memuatkan data: " + err.message, false); tunjuk(); });
     tunjuk();
+    muatAwam().then(() => { tunjuk(); })
+      .catch((err) => { sahkanNotis($("d-notis"), "Ralat memuatkan data: " + err.message, false); });
   </script>
 </body>
 </html>
